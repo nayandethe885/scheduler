@@ -166,20 +166,20 @@ export default function InstallAppModal({ isOpen, onClose }: InstallAppModalProp
           </div>
 
           {/* Navigation Pill Tabs */}
-          <div className="flex border-2 border-black dark:border-white bg-[#f7f4eb] dark:bg-[#0e0f0e] text-[10px] font-black uppercase">
+          <div className="grid grid-cols-3 border-2 border-black dark:border-white bg-[#f7f4eb] dark:bg-[#0e0f0e] text-[9px] xs:text-[10px] font-black uppercase">
             <button
               type="button"
               onClick={() => setActiveTab('ios')}
-              className={`flex-1 py-1.5 text-center transition border-r-2 border-black dark:border-white ${
+              className={`btn-tab py-1.5 px-1 text-center transition border-r-2 border-black dark:border-white cursor-pointer ${
                 activeTab === 'ios' ? 'bg-[#ffe600] text-black shadow-[inset_0_-2px_0_0_#ff4d00]' : 'text-[#666] hover:text-black dark:hover:text-white'
               }`}
             >
-              📱 IPHONE (SAFARI)
+              📱 IPHONE
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('android')}
-              className={`flex-1 py-1.5 text-center transition border-r-2 border-black dark:border-white ${
+              className={`btn-tab py-1.5 px-1 text-center transition border-r-2 border-black dark:border-white cursor-pointer ${
                 activeTab === 'android' ? 'bg-[#ffe600] text-black shadow-[inset_0_-2px_0_0_#ff4d00]' : 'text-[#666] hover:text-black dark:hover:text-white'
               }`}
             >
@@ -188,11 +188,11 @@ export default function InstallAppModal({ isOpen, onClose }: InstallAppModalProp
             <button
               type="button"
               onClick={() => setActiveTab('desktop')}
-              className={`flex-1 py-1.5 text-center transition ${
+              className={`btn-tab py-1.5 px-1 text-center transition cursor-pointer ${
                 activeTab === 'desktop' ? 'bg-[#ffe600] text-black shadow-[inset_0_-2px_0_0_#ff4d00]' : 'text-[#666] hover:text-black dark:hover:text-white'
               }`}
             >
-              🖥️ WINDOWS / MAC
+              🖥️ DESKTOP
             </button>
           </div>
 
@@ -236,14 +236,14 @@ export default function InstallAppModal({ isOpen, onClose }: InstallAppModalProp
         </div>
 
         {/* Footer */}
-        <div className="mt-6 pt-4 border-t-2 border-black dark:border-white flex items-center justify-between">
+        <div className="mt-6 pt-4 border-t-2 border-black dark:border-white flex flex-wrap items-center justify-between gap-2">
           <span className="text-[10px] font-bold text-[#666] dark:text-[#999]">
             PWA STANDALONE SPECIFICATION V2.0
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-black text-white dark:bg-white dark:text-black font-black text-xs uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
+            className="btn-compact px-5 py-2 bg-black text-white dark:bg-white dark:text-black font-black text-xs uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
           >
             CLOSE
           </button>

@@ -491,11 +491,11 @@ export default function LifeOSApp() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col aesthetic-bg text-[#141514] dark:text-[#f4f3ef] transition-colors duration-200 relative">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col aesthetic-bg text-[#141514] dark:text-[#f4f3ef] transition-colors duration-200 relative">
       {/* Global Interactive GSAP Mouse Spotlight */}
       <AestheticSpotlight />
 
-      <div className="flex flex-1">
+      <div className="flex flex-1 min-w-0 w-full">
         {/* Navigation Sidebar */}
         <Sidebar
           isOpen={isSidebarOpen}
@@ -510,7 +510,7 @@ export default function LifeOSApp() {
         />
 
         {/* Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 w-full">
           <Navbar
             profile={profile}
             activeTab={activeTab}
@@ -529,7 +529,7 @@ export default function LifeOSApp() {
             completionRate={completionRate}
           />
 
-          <main className="flex-1 p-2.5 xs:p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full pb-24 lg:pb-8">
+          <main className="flex-1 min-w-0 p-2.5 xs:p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full pb-24 lg:pb-8 overflow-x-clip">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -537,6 +537,7 @@ export default function LifeOSApp() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
+                className="w-full min-w-0"
               >
                 {activeTab === 'dashboard' && (
                   <DashboardView
@@ -634,7 +635,7 @@ export default function LifeOSApp() {
       )}
 
       {/* Floating Interactive Cartoon Companion (Pipo) across whole portal */}
-      <div className="fixed bottom-20 left-3 sm:bottom-6 sm:left-8 z-40">
+      <div className="fixed bottom-20 left-2.5 xs:left-3 sm:bottom-6 sm:left-8 z-40 max-w-[calc(100vw-20px)]">
         <CartoonMascot
           mode="portal"
           activeTab={activeTab}

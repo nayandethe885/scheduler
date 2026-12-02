@@ -144,7 +144,7 @@ export default function ReminderModal({ isOpen, onClose, onSave }: ReminderModal
                   key={p}
                   type="button"
                   onClick={() => setPriority(p)}
-                  className={`py-2 text-xs uppercase font-black border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] transition cursor-pointer ${
+                  className={`btn-compact py-2 px-1 text-xs uppercase font-black border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] transition cursor-pointer ${
                     priority === p
                       ? 'bg-[#ffe600] text-black'
                       : 'bg-white dark:bg-[#121312] text-[#555] dark:text-[#aaa] hover:bg-[#fffdf0]'
@@ -172,18 +172,18 @@ export default function ReminderModal({ isOpen, onClose, onSave }: ReminderModal
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-black dark:border-white">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t-2 border-black dark:border-white">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs uppercase tracking-wider font-black text-[#141514] dark:text-[#f4f3ef] bg-white dark:bg-[#202020] hover:bg-[#fffdf0] transition cursor-pointer"
+              className="btn-compact px-4 py-2 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs uppercase tracking-wider font-black text-[#141514] dark:text-[#f4f3ef] bg-white dark:bg-[#202020] hover:bg-[#fffdf0] transition cursor-pointer"
             >
               CANCEL
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 bg-[#00e5ff] hover:bg-[#00c8e0] text-black border-2 border-black shadow-[3px_3px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-xs font-black uppercase tracking-wider transition disabled:opacity-50 cursor-pointer"
+              className="btn-compact px-5 xs:px-6 py-2.5 bg-[#00e5ff] hover:bg-[#00c8e0] text-black border-2 border-black shadow-[3px_3px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-xs font-black uppercase tracking-wider transition disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'SCHEDULING...' : 'DISPATCH ALERT'}
             </button>

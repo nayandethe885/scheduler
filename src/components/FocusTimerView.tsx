@@ -136,7 +136,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
           )}
 
           {/* Mode switch buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 xs:gap-2 p-1 border-2 border-black dark:border-white bg-[#ece9df] dark:bg-[#121312] text-xs uppercase shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] max-w-full">
+          <div className="grid grid-cols-3 sm:flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-2 p-1 border-2 border-black dark:border-white bg-[#ece9df] dark:bg-[#121312] text-xs uppercase shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] w-full sm:w-auto max-w-full">
             {[
               { id: 'focus', label: '25M FOCUS' },
               { id: 'shortBreak', label: '05M BREAK' },
@@ -148,7 +148,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
                   key={m.id}
                   type="button"
                   onClick={() => handleSelectMode(m.id as any)}
-                  className={`px-3 xs:px-4 py-1.5 xs:py-2 text-[10px] xs:text-xs font-black transition-all cursor-pointer ${
+                  className={`btn-compact min-w-0 px-1.5 xs:px-3 sm:px-4 py-1.5 xs:py-2 text-[9px] xs:text-[11px] sm:text-xs font-black transition-all cursor-pointer text-center ${
                     isSelected
                       ? 'bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000]'
                       : 'text-[#666] dark:text-[#aaa] hover:text-black dark:hover:text-white'
@@ -199,7 +199,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
             <button
               type="button"
               onClick={handleResetTimer}
-              className="p-3 xs:p-3.5 border-2 border-black dark:border-white bg-white dark:bg-[#202020] text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer shrink-0"
+              className="btn-compact p-3 xs:p-3.5 border-2 border-black dark:border-white bg-white dark:bg-[#202020] text-black dark:text-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer shrink-0"
               title="Reset Timer"
             >
               <RotateCcw className="w-4 h-4 stroke-[2.5]" />

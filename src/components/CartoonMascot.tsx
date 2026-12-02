@@ -217,14 +217,14 @@ export default function CartoonMascot({
             transition={{ type: "spring", stiffness: 450, damping: 28 }}
             className={`absolute z-30 ${
               mode === 'auth'
-                ? 'bottom-[105%] left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-[280px] xs:w-[320px] sm:w-[360px] max-w-[calc(100vw-32px)]'
-                : 'bottom-[115%] left-0 w-[280px] xs:w-[310px] sm:w-[340px] max-w-[calc(100vw-24px)]'
+                ? 'bottom-[105%] left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-[265px] xs:w-[310px] sm:w-[360px] max-w-[calc(100vw-24px)]'
+                : 'bottom-[115%] left-0 w-[260px] xs:w-[295px] sm:w-[340px] max-w-[calc(100vw-24px)]'
             }`}
           >
-            <div className="bg-[#ffe600] text-black border-[3px] border-black shadow-[4px_4px_0px_#000] p-3 sm:p-3.5 relative">
+            <div className="bg-[#ffe600] text-black border-[3px] border-black shadow-[4px_4px_0px_#000] p-2.5 xs:p-3 sm:p-3.5 relative">
               {/* Header Bar */}
-              <div className="flex items-center justify-between pb-2 mb-2 border-b-2 border-black/80 text-[10px] font-black tracking-wider uppercase">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-black/80 text-[10px] font-black tracking-wider uppercase">
+                <div className="flex items-center gap-1.5 min-w-0">
                   <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse shrink-0" />
                   <span className="truncate">PIPO // SCOUT MASCOT</span>
                   {isSpeaking && (
@@ -242,9 +242,9 @@ export default function CartoonMascot({
                     type="button"
                     onClick={() => handleSpeak(speechText)}
                     title="Repeat speech"
-                    className="p-1 hover:bg-black/10 rounded transition cursor-pointer"
+                    className="btn-compact p-1 hover:bg-black/10 rounded transition cursor-pointer"
                   >
-                    <RefreshCw className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <RefreshCw className="w-3 h-3 xs:w-3.5 xs:h-3.5 stroke-[2.5]" />
                   </button>
 
                   {/* Mute / Unmute Button */}
@@ -252,12 +252,12 @@ export default function CartoonMascot({
                     type="button"
                     onClick={toggleMute}
                     title={isMuted ? 'Unmute voice' : 'Mute voice'}
-                    className="p-1 hover:bg-black/10 rounded transition cursor-pointer"
+                    className="btn-compact p-1 hover:bg-black/10 rounded transition cursor-pointer"
                   >
                     {isMuted ? (
-                      <VolumeX className="w-3.5 h-3.5 text-red-700 stroke-[2.5]" />
+                      <VolumeX className="w-3 h-3 xs:w-3.5 xs:h-3.5 text-red-700 stroke-[2.5]" />
                     ) : (
-                      <Volume2 className="w-3.5 h-3.5 text-black stroke-[2.5]" />
+                      <Volume2 className="w-3 h-3 xs:w-3.5 xs:h-3.5 text-black stroke-[2.5]" />
                     )}
                   </button>
 
@@ -269,10 +269,10 @@ export default function CartoonMascot({
                       setIsBubbleOpen(false);
                       setIsSpeaking(false);
                     }}
-                    className="p-1 hover:bg-black/10 rounded transition cursor-pointer"
+                    className="btn-compact p-1 hover:bg-black/10 rounded transition cursor-pointer"
                     title="Dismiss"
                   >
-                    <X className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <X className="w-3 h-3 xs:w-3.5 xs:h-3.5 stroke-[2.5]" />
                   </button>
                 </div>
               </div>

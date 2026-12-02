@@ -106,7 +106,7 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
           <button
             type="button"
             onClick={() => setActiveTab('profile')}
-            className={`px-2.5 xs:px-3 py-1.5 border-2 border-black dark:border-white transition cursor-pointer ${
+            className={`btn-compact px-2.5 xs:px-3 py-1.5 border-2 border-black dark:border-white transition cursor-pointer ${
               activeTab === 'profile'
                 ? 'bg-[#ffe600] text-black shadow-[2px_2px_0px_#000]'
                 : 'bg-white dark:bg-[#121312] text-[#555] dark:text-[#aaa]'
@@ -117,7 +117,7 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
           <button
             type="button"
             onClick={() => setActiveTab('ai')}
-            className={`px-2.5 xs:px-3 py-1.5 border-2 border-black dark:border-white transition cursor-pointer ${
+            className={`btn-compact px-2.5 xs:px-3 py-1.5 border-2 border-black dark:border-white transition cursor-pointer ${
               activeTab === 'ai'
                 ? 'bg-[#ffe600] text-black shadow-[2px_2px_0px_#000]'
                 : 'bg-white dark:bg-[#121312] text-[#555] dark:text-[#aaa]'
@@ -128,7 +128,7 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
           <button
             type="button"
             onClick={() => setActiveTab('database')}
-            className={`px-3 py-1.5 border-2 border-black dark:border-white transition cursor-pointer ${
+            className={`btn-compact px-2.5 xs:px-3 py-1.5 border-2 border-black dark:border-white transition cursor-pointer ${
               activeTab === 'database'
                 ? 'bg-[#ffe600] text-black shadow-[2px_2px_0px_#000]'
                 : 'bg-white dark:bg-[#121312] text-[#555] dark:text-[#aaa]'
@@ -386,18 +386,18 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
               <span />
             )}
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs uppercase font-black text-[#141514] dark:text-[#f4f3ef] bg-white dark:bg-[#202020] hover:bg-[#fffdf0] transition cursor-pointer"
+                className="btn-compact px-4 py-2 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs uppercase font-black text-[#141514] dark:text-[#f4f3ef] bg-white dark:bg-[#202020] hover:bg-[#fffdf0] transition cursor-pointer"
               >
                 CLOSE
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-6 py-2.5 bg-[#ff4d00] hover:bg-[#e04400] text-white text-xs font-black uppercase tracking-wider border-2 border-black shadow-[3px_3px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition flex items-center gap-1.5 cursor-pointer"
+                className="btn-compact px-5 xs:px-6 py-2.5 bg-[#ff4d00] hover:bg-[#e04400] text-white text-xs font-black uppercase tracking-wider border-2 border-black shadow-[3px_3px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Save className="w-4 h-4 stroke-[2.5]" /> {isSaving ? 'SAVING...' : 'SAVE SETTINGS'}
               </button>

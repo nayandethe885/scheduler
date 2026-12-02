@@ -28,7 +28,7 @@
   --accent-lime: #ccff00;
   --accent-cyan: #00e5ff;
   --accent-pink: #ff5ebf;
-  
+
   --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -57,6 +57,8 @@ html {
   -webkit-text-size-adjust: 100%;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -64,8 +66,9 @@ body {
   color: var(--text-main);
   font-family: var(--font-sans);
   font-weight: 700;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
@@ -150,17 +153,40 @@ body {
 
 /* =========================================================
    UIVERSE.IO LIQUID WAVE BUTTON (by satyamchaudharydev)
-   Applied across all buttons on the website
+   Applied across all buttons on the website (Responsive)
    ========================================================= */
+
+@layer base {
+  /* Default responsive sizing & typography (Tailwind utilities override padding/size cleanly) */
+  button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab),
+  .uiverse-btn,
+  .brutal-btn {
+    padding: 0.45rem 0.9rem;
+    font-family: var(--font-mono, monospace);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Apply 140x48 Uiverse base proportions on tablet/desktop standalone buttons without breaking mobile or compact controls */
+  @media (min-width: 640px) {
+    button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):not(.btn-compact):not(.btn-icon):not([class*="p-1"]):not([class*="p-2"]):not([class*="px-2"]):not([class*="py-1"]),
+    .uiverse-btn:not(.btn-compact),
+    .brutal-btn:not(.btn-compact) {
+      min-width: 140px;
+      min-height: 48px;
+      font-size: 13px;
+    }
+  }
+}
 
 /* Default button styling for all action & interactive buttons */
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab),
 .uiverse-btn,
 .brutal-btn {
   border: 2px solid var(--border-main, #000);
-  width: auto;
-  min-width: 140px;
-  min-height: 48px;
+  max-width: 100%;
   color: #fff !important;
   z-index: 1;
   display: inline-flex;
@@ -171,12 +197,6 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab),
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
-  font-family: var(--font-mono, monospace);
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.5rem 1.25rem;
   box-shadow: 3px 3px 0px 0px var(--shadow-main, #000);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
@@ -184,9 +204,9 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab),
 }
 
 /* Ensure text and icons remain crisp and layered above liquid waves */
-button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab) > *,
-.uiverse-btn > *,
-.brutal-btn > * {
+button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)>*,
+.uiverse-btn>*,
+.brutal-btn>* {
   position: relative;
   z-index: 2;
   color: inherit !important;
@@ -205,7 +225,7 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab) p,
 .brutal-btn p {
   margin: 0 auto;
   align-self: center;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   text-align: center;
   color: #fff !important;
@@ -213,7 +233,8 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab) p,
   z-index: 2;
 }
 
-/* Compact / Icon-only buttons retain square or inline dimensions with full wave effect */
+/* Compact / Icon-only buttons never force 140px width */
+button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab).btn-compact,
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab).btn-icon,
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*="p-1"],
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*="p-1.5"],
@@ -225,14 +246,13 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*="w-8"],
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*="w-9"],
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*="w-10"] {
-  min-width: unset;
-  min-height: unset;
-  padding: inherit;
+  min-width: 0;
+  min-height: 0;
 }
 
 /* Full-width buttons inside forms/drawers/modals */
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*="w-full"] {
-  width: 100% !important;
+  width: 100%;
 }
 
 /* Wavy liquid bottom sludge */
@@ -247,35 +267,33 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)::after
   z-index: -1;
   height: 10%;
   bottom: 0;
-  clip-path: polygon(
-    0% 74%,
-    4% 75%,
-    8% 76%,
-    11% 77%,
-    15% 78%,
-    20% 78%,
-    25% 77%,
-    32% 77%,
-    37% 75%,
-    40% 74%,
-    43% 74%,
-    46% 73%,
-    52% 72%,
-    57% 72%,
-    65% 74%,
-    66% 75%,
-    71% 78%,
-    75% 82%,
-    81% 86%,
-    83% 88%,
-    88% 91%,
-    90% 94%,
-    94% 96%,
-    98% 98%,
-    100% 100%,
-    82% 100%,
-    0 100%
-  );
+  clip-path: polygon(0% 74%,
+      4% 75%,
+      8% 76%,
+      11% 77%,
+      15% 78%,
+      20% 78%,
+      25% 77%,
+      32% 77%,
+      37% 75%,
+      40% 74%,
+      43% 74%,
+      46% 73%,
+      52% 72%,
+      57% 72%,
+      65% 74%,
+      66% 75%,
+      71% 78%,
+      75% 82%,
+      81% 86%,
+      83% 88%,
+      88% 91%,
+      90% 94%,
+      94% 96%,
+      98% 98%,
+      100% 100%,
+      82% 100%,
+      0 100%);
   background: var(--wave-color, #8792eb);
   transition: 0.25s ease;
   pointer-events: none;
@@ -295,35 +313,33 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)::befor
   height: 10%;
   transition: 0.25s ease;
   z-index: -1;
-  clip-path: polygon(
-    0% 74%,
-    4% 75%,
-    8% 76%,
-    11% 77%,
-    15% 78%,
-    20% 78%,
-    25% 77%,
-    32% 77%,
-    37% 75%,
-    40% 74%,
-    43% 74%,
-    46% 73%,
-    52% 72%,
-    57% 72%,
-    65% 74%,
-    66% 75%,
-    71% 78%,
-    75% 82%,
-    81% 86%,
-    83% 88%,
-    88% 91%,
-    90% 94%,
-    94% 96%,
-    98% 98%,
-    100% 100%,
-    82% 100%,
-    0 100%
-  );
+  clip-path: polygon(0% 74%,
+      4% 75%,
+      8% 76%,
+      11% 77%,
+      15% 78%,
+      20% 78%,
+      25% 77%,
+      32% 77%,
+      37% 75%,
+      40% 74%,
+      43% 74%,
+      46% 73%,
+      52% 72%,
+      57% 72%,
+      65% 74%,
+      66% 75%,
+      71% 78%,
+      75% 82%,
+      81% 86%,
+      83% 88%,
+      88% 91%,
+      90% 94%,
+      94% 96%,
+      98% 98%,
+      100% 100%,
+      82% 100%,
+      0 100%);
   background: var(--wave-color, #8792eb);
   pointer-events: none;
 }
@@ -333,35 +349,33 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):hover:
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):focus-visible::after,
 .uiverse-btn:hover::after,
 .brutal-btn:hover::after {
-  clip-path: polygon(
-    0 30%,
-    9% 34%,
-    7% 39%,
-    11% 43%,
-    13% 33%,
-    17% 30%,
-    24% 34%,
-    25% 35%,
-    30% 31%,
-    30% 38%,
-    39% 33%,
-    35% 43%,
-    43% 45%,
-    55% 46%,
-    65% 74%,
-    67% 66%,
-    81% 57%,
-    75% 82%,
-    81% 86%,
-    83% 88%,
-    88% 91%,
-    90% 94%,
-    94% 96%,
-    98% 98%,
-    100% 100%,
-    82% 100%,
-    0 100%
-  );
+  clip-path: polygon(0 30%,
+      9% 34%,
+      7% 39%,
+      11% 43%,
+      13% 33%,
+      17% 30%,
+      24% 34%,
+      25% 35%,
+      30% 31%,
+      30% 38%,
+      39% 33%,
+      35% 43%,
+      43% 45%,
+      55% 46%,
+      65% 74%,
+      67% 66%,
+      81% 57%,
+      75% 82%,
+      81% 86%,
+      83% 88%,
+      88% 91%,
+      90% 94%,
+      94% 96%,
+      98% 98%,
+      100% 100%,
+      82% 100%,
+      0 100%);
   height: 80%;
 }
 
@@ -369,35 +383,33 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):hover:
 button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):focus-visible::before,
 .uiverse-btn:hover::before,
 .brutal-btn:hover::before {
-  clip-path: polygon(
-    0 30%,
-    9% 34%,
-    7% 39%,
-    11% 43%,
-    13% 33%,
-    17% 30%,
-    24% 34%,
-    25% 35%,
-    30% 31%,
-    30% 38%,
-    39% 33%,
-    35% 43%,
-    43% 45%,
-    55% 46%,
-    65% 74%,
-    67% 66%,
-    81% 57%,
-    75% 82%,
-    81% 86%,
-    83% 88%,
-    88% 91%,
-    90% 94%,
-    94% 96%,
-    98% 98%,
-    100% 100%,
-    82% 100%,
-    0 100%
-  );
+  clip-path: polygon(0 30%,
+      9% 34%,
+      7% 39%,
+      11% 43%,
+      13% 33%,
+      17% 30%,
+      24% 34%,
+      25% 35%,
+      30% 31%,
+      30% 38%,
+      39% 33%,
+      35% 43%,
+      43% 45%,
+      55% 46%,
+      65% 74%,
+      67% 66%,
+      81% 57%,
+      75% 82%,
+      81% 86%,
+      83% 88%,
+      88% 91%,
+      90% 94%,
+      94% 96%,
+      98% 98%,
+      100% 100%,
+      82% 100%,
+      0 100%);
   height: 80%;
 }
 
@@ -475,24 +487,36 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):active
 }
 
 /* Neo-Brutalist Dot Grid Texture */
-.aesthetic-bg, .brutal-bg {
+.aesthetic-bg,
+.brutal-bg {
   background-color: var(--bg-main);
-  background-image: 
+  background-image:
     radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
-.dark .aesthetic-bg, .dark .brutal-bg {
+.dark .aesthetic-bg,
+.dark .brutal-bg {
   background-color: var(--bg-main);
-  background-image: 
+  background-image:
     radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
-  background-attachment: fixed;
+  background-attachment: scroll;
+}
+
+@media (min-width: 768px) {
+  .aesthetic-bg,
+  .brutal-bg,
+  .dark .aesthetic-bg,
+  .dark .brutal-bg {
+    background-attachment: fixed;
+  }
 }
 
 /* Monospace fonts */
-.font-mono, [class*="font-mono"] {
+.font-mono,
+[class*="font-mono"] {
   font-family: var(--font-mono);
   font-feature-settings: "zero" 1;
 }
@@ -504,7 +528,12 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab):active
 }
 
 /* Display heavy headers */
-.font-display-heavy, .font-display, h1, h2, h3, h4 {
+.font-display-heavy,
+.font-display,
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
   font-weight: 800;

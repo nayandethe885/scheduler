@@ -102,7 +102,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-3 xs:p-4 sm:p-6 lg:p-8 aesthetic-bg text-[#141514] dark:text-[#f4f3ef] overflow-hidden font-mono">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip overflow-y-auto relative flex items-center justify-center p-3 xs:p-4 sm:p-6 lg:p-8 aesthetic-bg text-[#141514] dark:text-[#f4f3ef] font-mono">
       {/* Background Interactive Topographic Elevation Motion Graphic */}
       <TerrainCanvas className="opacity-40 dark:opacity-60 pointer-events-none" />
 
@@ -128,7 +128,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
             whileTap={{ scale: 0.95 }}
             type="button"
             onClick={() => setIsInstallModalOpen(true)}
-            className="flex items-center gap-1 xs:gap-1.5 px-2 xs:px-3 py-1 bg-[#ccff00] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] xs:text-[11px] font-black uppercase tracking-wider cursor-pointer hover:-translate-x-0.5 hover:-translate-y-0.5 transition"
+            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 xs:px-3 py-1 bg-[#ccff00] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] xs:text-[11px] font-black uppercase tracking-wider cursor-pointer hover:-translate-x-0.5 hover:-translate-y-0.5 transition"
             title="Install Trailhead as Native Application"
           >
             <Download className="w-3.5 h-3.5 stroke-[3] animate-bounce" />
@@ -179,7 +179,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
               whileTap={{ scale: 0.98 }}
               type="button"
               onClick={handleQuickDemoLogin}
-              className="flex-1 flex items-center justify-center gap-2 px-3 xs:px-3.5 py-2 xs:py-2.5 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] text-[11px] xs:text-xs font-extrabold tracking-wider uppercase transition cursor-pointer"
+              className="btn-compact flex-1 flex items-center justify-center gap-2 px-3 xs:px-3.5 py-2 xs:py-2.5 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] text-[11px] xs:text-xs font-extrabold tracking-wider uppercase transition cursor-pointer"
             >
               <Zap className="w-4 h-4 fill-current stroke-[2.5]" />
               <span>1-CLICK DEMO (NAYAN)</span>
@@ -190,7 +190,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
               whileTap={{ scale: 0.98 }}
               type="button"
               onClick={handleGuestLogin}
-              className="px-3 xs:px-3.5 py-2 xs:py-2.5 bg-white dark:bg-[#1c1e1c] text-[#141514] dark:text-[#f4f3ef] border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] text-[11px] xs:text-xs font-extrabold tracking-wider uppercase transition cursor-pointer"
+              className="btn-compact px-3 xs:px-3.5 py-2 xs:py-2.5 bg-white dark:bg-[#1c1e1c] text-[#141514] dark:text-[#f4f3ef] border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] text-[11px] xs:text-xs font-extrabold tracking-wider uppercase transition cursor-pointer"
             >
               GUEST ACCESS
             </motion.button>
@@ -209,7 +209,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
                   setErrorMessage('');
                   sound.playClick();
                 }}
-                className={`flex-1 py-3 text-xs sm:text-sm font-black uppercase tracking-wider transition border-r-2 border-black dark:border-white ${
+                className={`btn-tab flex-1 py-3 px-2 text-[11px] xs:text-xs sm:text-sm font-black uppercase tracking-wider transition border-r-2 border-black dark:border-white cursor-pointer ${
                   mode === 'signin'
                     ? 'bg-[#ffe600] text-black shadow-[inset_0_-3px_0_0_#ff4d00]'
                     : 'text-[#666] dark:text-[#999] hover:text-black dark:hover:text-white'
@@ -224,7 +224,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
                   setErrorMessage('');
                   sound.playClick();
                 }}
-                className={`flex-1 py-3 text-xs sm:text-sm font-black uppercase tracking-wider transition ${
+                className={`btn-tab flex-1 py-3 px-2 text-[11px] xs:text-xs sm:text-sm font-black uppercase tracking-wider transition cursor-pointer ${
                   mode === 'signup'
                     ? 'bg-[#ffe600] text-black shadow-[inset_0_-3px_0_0_#ff4d00]'
                     : 'text-[#666] dark:text-[#999] hover:text-black dark:hover:text-white'
@@ -377,15 +377,15 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
             </form>
 
             {/* Bottom Footer Info */}
-            <div className="mt-6 pt-4 border-t-2 border-black/10 dark:border-white/10 flex items-center justify-between text-[10px] font-bold text-[#666] dark:text-[#999]">
+            <div className="mt-6 pt-4 border-t-2 border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#666] dark:text-[#999]">
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[2.5]" />
+                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 stroke-[2.5] shrink-0" />
                 <span>SECURED EXPEDITION SESSION</span>
               </div>
               <button
                 type="button"
                 onClick={handleQuickDemoLogin}
-                className="underline hover:text-[#ff4d00] transition cursor-pointer"
+                className="btn-compact px-2.5 py-1 text-[10px] underline hover:text-[#ff4d00] transition cursor-pointer"
               >
                 Skip with Nayan demo
               </button>

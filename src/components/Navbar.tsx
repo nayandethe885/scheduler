@@ -80,16 +80,16 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#f7f4eb] dark:bg-[#0e0f0e] border-b-[3px] border-black dark:border-white px-2 xs:px-4 sm:px-6 lg:px-8 py-2 sm:py-3 transition-colors duration-200 shadow-[0_4px_0_0_#000] dark:shadow-[0_4px_0_0_#fff]">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 font-mono">
+    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#f7f4eb] dark:bg-[#0e0f0e] border-b-[3px] border-black dark:border-white px-2.5 xs:px-3.5 sm:px-6 lg:px-8 py-2 sm:py-3 transition-colors duration-200 shadow-[0_4px_0_0_#000] dark:shadow-[0_4px_0_0_#fff]">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-1.5 xs:gap-2 sm:gap-4 font-mono min-w-0">
         {/* Left: Brand / Mountain Contour Logo */}
-        <div className="flex items-center gap-1.5 xs:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 xs:gap-2.5 shrink min-w-0">
           {/* Universal Sidebar Toggle Button (Desktop & Mobile) */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.92 }}
             onClick={onToggleSidebar || onToggleSidebarMobile}
-            className="p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-[#141514] dark:text-[#f4f3ef] cursor-pointer"
+            className="btn-compact p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-[#141514] dark:text-[#f4f3ef] cursor-pointer shrink-0"
             aria-label={isSidebarOpen ? 'Collapse sidebar' : 'Open sidebar'}
             title={isSidebarOpen ? 'Collapse sidebar (Ctrl+\\)' : 'Open sidebar (Ctrl+\\)'}
           >
@@ -102,7 +102,7 @@ export default function Navbar({
 
           <button 
             onClick={() => onSelectTab('dashboard')}
-            className="btn-raw flex items-center gap-1.5 xs:gap-2.5 group text-left cursor-pointer"
+            className="btn-raw flex items-center gap-1.5 xs:gap-2 group text-left cursor-pointer min-w-0"
           >
             {/* Trailhead Mountain Peak Glyph with Hover Tilt */}
             <motion.div 
@@ -123,13 +123,13 @@ export default function Navbar({
               </svg>
             </motion.div>
 
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-xs xs:text-sm sm:text-base tracking-tighter uppercase text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
+                <span className="font-extrabold text-xs xs:text-sm sm:text-base tracking-tighter uppercase text-[#141514] dark:text-[#f4f3ef] font-display-heavy truncate">
                   TRAILHEAD
                 </span>
               </div>
-              <p className="font-bold text-[8px] xs:text-[9px] sm:text-[10px] tracking-widest text-[#141514] dark:text-[#f4f3ef] uppercase hidden 2xs:block">
+              <p className="font-bold text-[9px] sm:text-[10px] tracking-widest text-[#141514] dark:text-[#f4f3ef] uppercase hidden sm:block truncate">
                 SUPPLY CO. / DENVER
               </p>
             </div>
@@ -157,7 +157,7 @@ export default function Navbar({
         </nav>
 
         {/* Right: Technical Stats, Clock, Switcher, Action Button */}
-        <div className="flex items-center gap-1 xs:gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 xs:gap-1.5 sm:gap-2 shrink-0">
           {/* Live MST Technical Clock Stamp */}
           <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-black border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600]">
             <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse" />
@@ -168,7 +168,7 @@ export default function Navbar({
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onOpenQuickAI}
-            className="p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
+            className="btn-compact p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
             title="Search or Dispatch Copilot"
             aria-label="Search"
           >
@@ -180,7 +180,7 @@ export default function Navbar({
             whileTap={{ scale: 0.85, rotate: 180 }}
             transition={{ duration: 0.25 }}
             onClick={toggleTheme}
-            className="p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
+            className="btn-compact p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -195,7 +195,7 @@ export default function Navbar({
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onOpenNewReminder}
-            className="hidden sm:flex p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
+            className="btn-compact hidden md:flex p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
             title="Add field reminder"
             aria-label="Add reminder"
           >
@@ -207,7 +207,7 @@ export default function Navbar({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.94 }}
             onClick={onOpenInstallModal}
-            className="flex items-center gap-1 xs:gap-1.5 px-2 xs:px-2.5 sm:px-3 py-1.5 bg-[#ccff00] hover:bg-[#b8e600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] xs:text-xs font-black uppercase tracking-wider transition cursor-pointer shrink-0"
+            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 sm:px-3 py-1.5 bg-[#ccff00] hover:bg-[#b8e600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] sm:text-xs font-black uppercase tracking-wider transition cursor-pointer shrink-0"
             title="Download & Install Trailhead as Desktop or Mobile App"
             aria-label="Install App"
           >
@@ -220,7 +220,7 @@ export default function Navbar({
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onOpenSettings}
-            className="p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
+            className="btn-compact p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
             title="Settings & Profile"
             aria-label="Settings"
           >
@@ -241,7 +241,7 @@ export default function Navbar({
               <motion.button
                 whileTap={{ scale: 0.9 }}
                 onClick={() => signOut()}
-                className="p-1.5 xs:p-2 bg-red-100 dark:bg-red-950/80 hover:bg-red-500 hover:text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-red-700 dark:text-red-300 cursor-pointer"
+                className="btn-compact p-1.5 xs:p-2 bg-red-100 dark:bg-red-950/80 hover:bg-red-500 hover:text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-red-700 dark:text-red-300 cursor-pointer"
                 title="Sign out from Base Station"
                 aria-label="Sign out"
               >
@@ -255,11 +255,12 @@ export default function Navbar({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={onOpenNewTask}
-            className="flex items-center gap-1 xs:gap-1.5 px-2.5 xs:px-3 sm:px-4 py-1.5 sm:py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-mono text-[10px] xs:text-xs uppercase tracking-wider font-extrabold transition cursor-pointer shrink-0"
+            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 xs:px-2.5 sm:px-4 py-1.5 sm:py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-mono text-[10px] sm:text-xs uppercase tracking-wider font-extrabold transition cursor-pointer shrink-0"
             title="Create new task"
           >
             <Plus className="w-3.5 h-3.5 xs:w-4 xs:h-4 stroke-[3] shrink-0" />
-            <span className="hidden xs:inline">NEW TASK</span>
+            <span className="hidden sm:inline">NEW</span>
+            <span className="hidden xs:inline">TASK</span>
           </motion.button>
         </div>
       </div>

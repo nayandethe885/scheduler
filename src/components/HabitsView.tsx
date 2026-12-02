@@ -95,8 +95,8 @@ export default function HabitsView({ habits, onToggleHabitDay }: HabitsViewProps
               key={habit.id}
               className="border-[3px] border-black dark:border-white shadow-[4px_4px_0px_#000] sm:shadow-[5px_5px_0px_#000] dark:shadow-[4px_4px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 sm:p-6 space-y-4 sm:space-y-6 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#000] transition-all group"
             >
-              <div className="flex items-center justify-between gap-2 xs:gap-3">
-                <div className="flex items-center gap-2 xs:gap-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 xs:gap-3">
+                <div className="flex items-center gap-2 xs:gap-3 min-w-0 flex-1">
                   <span className="text-xs font-black text-[#777] shrink-0">{indexStr}</span>
                   <div className="p-1.5 xs:p-2 border-2 border-black dark:border-white bg-[#ffe600] text-black shadow-[2px_2px_0px_#000] shrink-0">
                     <IconComponent className="w-3.5 h-3.5 xs:w-4 xs:h-4 stroke-[2.5]" />

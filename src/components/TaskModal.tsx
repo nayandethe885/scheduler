@@ -314,12 +314,12 @@ export default function TaskModal({ isOpen, onClose, onSave, initialTask }: Task
                   }
                 }}
                 placeholder="ADD STEP AND PRESS ENTER..."
-                className="flex-1 px-3 py-2 text-xs border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-white dark:bg-[#121312] text-[#141514] dark:text-[#f4f3ef] uppercase tracking-wider font-bold focus:outline-none"
+                className="flex-1 min-w-0 px-3 py-2 text-xs border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-white dark:bg-[#121312] text-[#141514] dark:text-[#f4f3ef] uppercase tracking-wider font-bold focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddSubtask}
-                className="px-4 py-2 text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600] text-black hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
+                className="btn-compact px-3 xs:px-4 py-2 text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600] text-black hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer shrink-0"
               >
                 + ADD
               </button>
@@ -327,18 +327,18 @@ export default function TaskModal({ isOpen, onClose, onSave, initialTask }: Task
           </div>
 
           {/* Modal Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-black dark:border-white">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 sm:gap-3 pt-4 border-t-2 border-black dark:border-white">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs uppercase tracking-wider font-black text-[#141514] dark:text-[#f4f3ef] bg-white dark:bg-[#202020] hover:bg-[#fffdf0] transition cursor-pointer"
+              className="btn-compact px-4 py-2 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs uppercase tracking-wider font-black text-[#141514] dark:text-[#f4f3ef] bg-white dark:bg-[#202020] hover:bg-[#fffdf0] transition cursor-pointer"
             >
               CANCEL
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black shadow-[3px_3px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-xs font-black uppercase tracking-wider transition disabled:opacity-50 cursor-pointer"
+              className="btn-compact px-5 xs:px-6 py-2.5 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black shadow-[3px_3px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-xs font-black uppercase tracking-wider transition disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'SAVING...' : initialTask ? 'UPDATE TASK' : 'SAVE TO BACKLOG'}
             </button>

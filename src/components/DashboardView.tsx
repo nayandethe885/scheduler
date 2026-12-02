@@ -251,13 +251,13 @@ export default function DashboardView({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="space-y-12 pb-16"
+      className="w-full min-w-0 space-y-8 sm:space-y-12 pb-16"
     >
       {/* 1. HERO BANNER: "Out there. Starts here." (Matching Image 3) */}
       <motion.section 
         ref={heroAreaRef}
         variants={itemVariants}
-        className="relative overflow-hidden border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-white dark:bg-[#161816] p-4 xs:p-6 sm:p-10 lg:p-12 transition-colors duration-200"
+        className="relative overflow-hidden border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white dark:bg-[#161816] p-3.5 xs:p-5 sm:p-10 lg:p-12 transition-colors duration-200 min-w-0"
       >
         {/* Interactive GSAP Spotlight Light (User's Motion Graphic) */}
         <div
@@ -283,7 +283,7 @@ export default function DashboardView({
                 type="button"
                 onClick={triggerScramble}
                 title="Click to trigger cipher scramble transition"
-                className="inline-flex items-center gap-1.5 px-2.5 xs:px-3 py-1 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-[#ff4d00] text-white text-[10px] xs:text-xs font-black tracking-widest hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
+                className="btn-compact inline-flex items-center gap-1.5 px-2.5 xs:px-3 py-1 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-[#ff4d00] text-white text-[10px] xs:text-xs font-black tracking-widest hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
               >
                 <span className="w-2 h-2 rounded-full bg-[#ffe600] animate-pulse" />
                 <span className="text">TRAILHEAD</span>
@@ -331,15 +331,15 @@ export default function DashboardView({
             {/* Live Gyroscopic Compass HUD */}
             <CompassHUD className="self-start lg:self-end scale-90 sm:scale-100 origin-left lg:origin-right" />
 
-            <div className="text-left lg:text-right space-y-1">
-              <div className="text-[#141514] dark:text-[#f4f3ef] font-black tracking-widest uppercase flex items-center lg:justify-end gap-2 text-[10px] sm:text-xs">
+            <div className="text-left lg:text-right space-y-1 min-w-0 max-w-full">
+              <div className="text-[#141514] dark:text-[#f4f3ef] font-black tracking-wider sm:tracking-widest uppercase flex items-center lg:justify-end gap-1.5 sm:gap-2 text-[10px] sm:text-xs break-words">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff4d00] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff4d00]" />
                 </span>
                 <span>DENVER, CO // 39.7392° N, 104.9903° W</span>
               </div>
-              <div className="tracking-wider text-[10px] sm:text-xs text-[#141514] dark:text-[#f4f3ef] font-bold uppercase">
+              <div className="tracking-wider text-[10px] sm:text-xs text-[#141514] dark:text-[#f4f3ef] font-bold uppercase break-words">
                 ELEVATION: 5,280 FT // TIME: {currentTime || '00:00:00'} MST
               </div>
             </div>
@@ -458,11 +458,11 @@ export default function DashboardView({
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 xs:gap-3">
               <button
                 type="button"
                 onClick={() => setFilterTodayOnly(!filterTodayOnly)}
-                className={`px-3 py-1.5 font-mono text-xs font-black uppercase tracking-wider border-2 border-black dark:border-white shadow-[2.5px_2.5px_0px_#000] dark:shadow-[2.5px_2.5px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer ${
+                className={`btn-compact px-3 py-1.5 font-mono text-xs font-black uppercase tracking-wider border-2 border-black dark:border-white shadow-[2.5px_2.5px_0px_#000] dark:shadow-[2.5px_2.5px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer ${
                   filterTodayOnly
                     ? 'bg-[#ffe600] text-black'
                     : 'bg-white dark:bg-[#1a1c1a] text-[#141514] dark:text-[#f4f3ef]'
@@ -475,7 +475,7 @@ export default function DashboardView({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onOpenNewTask}
-                className="px-4 py-1.5 bg-[#ff4d00] hover:bg-[#e04400] text-white font-mono text-xs uppercase tracking-wider font-black border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="btn-compact px-4 py-1.5 bg-[#ff4d00] hover:bg-[#e04400] text-white font-mono text-xs uppercase tracking-wider font-black border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4 stroke-[3]" /> ADD TASK
               </motion.button>
@@ -618,14 +618,14 @@ export default function DashboardView({
         </div>
 
         {/* View all tasks link */}
-        <div className="pt-2 flex items-center justify-between font-mono text-xs">
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
           <span className="font-bold text-[#666] dark:text-[#aaa] uppercase tracking-widest">
             DIFFERENT PATHS. THE SAME PULL.
           </span>
           <button
             type="button"
             onClick={() => onSelectTab('tasks')}
-            className="px-3 py-1 bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 uppercase tracking-wider font-black flex items-center gap-1 transition-all cursor-pointer"
+            className="btn-compact px-3 py-1.5 bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 uppercase tracking-wider font-black flex items-center gap-1 transition-all cursor-pointer"
           >
             EXPLORE ALL FIELD TASKS ↗
           </button>
@@ -633,25 +633,25 @@ export default function DashboardView({
       </motion.section>
 
       {/* 4. EXPEDITION ALERTS & COPILOT DISPATCH */}
-      <motion.section variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <motion.section variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 min-w-0">
         {/* Left: Upcoming Expedition Reminders */}
-        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-white">
-            <div className="space-y-1">
-              <span className="bg-[#00e5ff] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] font-mono text-xs font-black uppercase tracking-widest inline-block">
+        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">
+            <div className="space-y-1 min-w-0">
+              <span className="bg-[#00e5ff] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] font-mono text-[10px] xs:text-xs font-black uppercase tracking-widest inline-block">
                 02 // CRITICAL ALERTS
               </span>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
+              <h3 className="text-lg xs:text-xl font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
                 Active Field Reminders
               </h3>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
                 type="button"
                 onClick={() => setIsPhoneSetupOpen(true)}
-                className="px-2.5 py-1.5 border-2 border-black dark:border-white bg-[#ffe600] text-black shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
+                className="btn-compact px-2.5 py-1.5 border-2 border-black dark:border-white bg-[#ffe600] text-black shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
                 title="Phone Reminder Notifications Setup & Test"
               >
                 <Smartphone className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -661,7 +661,7 @@ export default function DashboardView({
               <motion.button
                 whileTap={{ scale: 0.92 }}
                 onClick={onOpenNewReminder}
-                className="p-2 border-2 border-black dark:border-white bg-[#00e5ff] text-black shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
+                className="btn-compact p-2 border-2 border-black dark:border-white bg-[#00e5ff] text-black shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
                 title="Add reminder"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
@@ -676,25 +676,25 @@ export default function DashboardView({
               </div>
             ) : (
               activeReminders.map(rem => (
-                <div key={rem.id} className="p-3 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-white dark:bg-[#202220] flex items-center justify-between gap-4 font-mono">
-                  <div className="min-w-0">
-                    <div className="text-sm font-black text-[#141514] dark:text-[#f4f3ef] uppercase truncate">
+                <div key={rem.id} className="p-3 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-white dark:bg-[#202220] flex flex-col xs:flex-row xs:items-center justify-between gap-2.5 sm:gap-4 font-mono min-w-0">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs xs:text-sm font-black text-[#141514] dark:text-[#f4f3ef] uppercase truncate">
                       {rem.title}
                     </div>
-                    <div className="text-xs font-bold text-[#555] dark:text-[#bbb] flex items-center gap-2 mt-0.5 uppercase">
-                      <Clock className="w-3.5 h-3.5 text-[#ff4d00] stroke-[2.5]" />
-                      <span>{formatDate(rem.dateTime)} // {formatTime(rem.dateTime)}</span>
+                    <div className="text-[11px] xs:text-xs font-bold text-[#555] dark:text-[#bbb] flex items-center gap-1.5 mt-0.5 uppercase">
+                      <Clock className="w-3.5 h-3.5 text-[#ff4d00] stroke-[2.5] shrink-0" />
+                      <span className="truncate">{formatDate(rem.dateTime)} // {formatTime(rem.dateTime)}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0 self-end xs:self-center">
                     <button
                       type="button"
                       onClick={() => {
                         sound.playClick();
                         downloadIcsFile(rem.title, rem.dateTime);
                       }}
-                      className="px-2 py-1 text-[10px] font-black uppercase tracking-wider bg-white dark:bg-[#161816] text-[#141514] dark:text-[#f4f3ef] border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer flex items-center gap-1"
+                      className="btn-compact px-2 py-1 text-[10px] font-black uppercase tracking-wider bg-white dark:bg-[#161816] text-[#141514] dark:text-[#f4f3ef] border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer flex items-center gap-1"
                       title="Sync to Apple / iPhone Calendar with Alarm (.ics)"
                     >
                       <Smartphone className="w-3 h-3 stroke-[2.5]" />
@@ -704,7 +704,7 @@ export default function DashboardView({
                     <button
                       type="button"
                       onClick={() => onToggleReminderComplete(rem)}
-                      className="px-2.5 py-1 text-xs font-black uppercase tracking-wider bg-[#ff4d00] text-white border-2 border-black shadow-[1.5px_1.5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
+                      className="btn-compact px-2.5 py-1 text-[10px] xs:text-xs font-black uppercase tracking-wider bg-[#ff4d00] text-white border-2 border-black shadow-[1.5px_1.5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
                     >
                       DISMISS
                     </button>
@@ -716,20 +716,20 @@ export default function DashboardView({
         </div>
 
         {/* Right: Quick Copilot Natural Language Dispatch */}
-        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffbf0] dark:bg-[#181a18] p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-white">
-            <div className="space-y-1">
-              <span className="bg-[#ffe600] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] font-mono text-xs font-black uppercase tracking-widest inline-block">
+        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffbf0] dark:bg-[#181a18] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">
+            <div className="space-y-1 min-w-0">
+              <span className="bg-[#ffe600] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] font-mono text-[10px] xs:text-xs font-black uppercase tracking-widest inline-block">
                 03 // COPILOT DISPATCH
               </span>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
+              <h3 className="text-lg xs:text-xl font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
                 Field Intelligence
               </h3>
             </div>
             <button
               type="button"
               onClick={() => onSelectTab('ai')}
-              className="px-3 py-1 bg-[#ccff00] text-black border-2 border-black shadow-[2px_2px_0px_#000] font-mono text-xs uppercase tracking-wider font-black hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
+              className="btn-compact px-3 py-1 bg-[#ccff00] text-black border-2 border-black shadow-[2px_2px_0px_#000] font-mono text-[10px] xs:text-xs uppercase tracking-wider font-black hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer shrink-0"
             >
               FULL CONSOLE ↗
             </button>
@@ -745,7 +745,7 @@ export default function DashboardView({
                   key={idx}
                   type="button"
                   onClick={() => onSendQuickAIChat(prompt)}
-                  className="px-3 py-1.5 text-xs font-mono font-black uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-white dark:bg-[#202220] hover:bg-[#ffe600] hover:text-black hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
+                  className="btn-compact px-2.5 xs:px-3 py-1.5 text-[10px] xs:text-xs font-mono font-black uppercase tracking-wider border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-white dark:bg-[#202220] hover:bg-[#ffe600] hover:text-black hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer text-left whitespace-normal"
                 >
                   {prompt}
                 </button>
@@ -755,18 +755,18 @@ export default function DashboardView({
 
           {/* Quick Chat Input */}
           <form onSubmit={handleQuickSubmit} className="pt-2">
-            <div className="relative flex items-center">
+            <div className="relative flex items-center min-w-0">
               <input
                 type="text"
                 value={quickPrompt}
                 onChange={e => setQuickPrompt(e.target.value)}
-                placeholder="ENTER INSTRUCTION (E.G. REMIND ME TO PACK GEAR AT 8 PM)..."
-                className="w-full pl-3 pr-12 py-3 bg-white dark:bg-[#121312] border-[2.5px] border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] text-xs font-black font-mono text-[#141514] dark:text-[#f4f3ef] placeholder-[#888] focus:outline-none focus:bg-[#fffdf0] dark:focus:bg-[#1a1c1a] transition"
+                placeholder="ENTER INSTRUCTION..."
+                className="w-full min-w-0 pl-3 pr-12 py-3 bg-white dark:bg-[#121312] border-[2.5px] border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] text-xs font-black font-mono text-[#141514] dark:text-[#f4f3ef] placeholder-[#888] focus:outline-none focus:bg-[#fffdf0] dark:focus:bg-[#1a1c1a] transition"
               />
               <button
                 type="submit"
                 disabled={!quickPrompt.trim()}
-                className="absolute right-2 p-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black shadow-[1.5px_1.5px_0px_#000] disabled:opacity-40 transition cursor-pointer"
+                className="btn-compact absolute right-2 p-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black shadow-[1.5px_1.5px_0px_#000] disabled:opacity-40 transition cursor-pointer"
               >
                 <Send className="w-4 h-4 stroke-[2.5]" />
               </button>

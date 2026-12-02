@@ -130,23 +130,23 @@ export default function AIChatView({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100dvh-175px)] sm:h-[calc(100vh-140px)] max-h-[850px] border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] overflow-hidden animate-fadeIn font-mono transition-colors duration-200">
+    <div className="flex flex-col w-full min-w-0 h-[calc(100dvh-175px)] sm:h-[calc(100vh-140px)] max-h-[850px] border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] overflow-hidden animate-fadeIn font-mono transition-colors duration-200">
       {/* Console Header */}
-      <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b-2 border-black dark:border-white bg-[#ffe600] text-black">
-        <div className="flex items-center gap-3">
-          <div className="p-1.5 border-2 border-black bg-black text-[#ffe600] shadow-[2px_2px_0px_#000]">
-            <Compass className="w-5 h-5 stroke-[2.5]" />
+      <div className="flex items-center justify-between gap-2 px-3 xs:px-4 sm:px-6 py-3 sm:py-4 border-b-2 border-black dark:border-white bg-[#ffe600] text-black min-w-0">
+        <div className="flex items-center gap-2 xs:gap-3 min-w-0">
+          <div className="p-1.5 border-2 border-black bg-black text-[#ffe600] shadow-[2px_2px_0px_#000] shrink-0">
+            <Compass className="w-4 h-4 xs:w-5 xs:h-5 stroke-[2.5]" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-black uppercase tracking-tight text-black font-display-heavy">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 xs:gap-2">
+              <h2 className="text-sm xs:text-base font-black uppercase tracking-tight text-black font-display-heavy truncate">
                 Trailhead Copilot
               </h2>
-              <span className="text-[10px] font-black uppercase tracking-wider border-2 border-black bg-black text-[#ccff00] px-2 py-0.5 shadow-[1px_1px_0px_#000]">
+              <span className="text-[9px] xs:text-[10px] font-black uppercase tracking-wider border-2 border-black bg-black text-[#ccff00] px-1.5 xs:px-2 py-0.5 shadow-[1px_1px_0px_#000] shrink-0">
                 ONLINE
               </span>
             </div>
-            <p className="text-xs text-black font-bold uppercase tracking-wider">
+            <p className="text-[10px] xs:text-xs text-black font-bold uppercase tracking-wider truncate">
               FIELD NATURAL LANGUAGE DISPATCH
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function AIChatView({
         <button
           type="button"
           onClick={() => setTtsEnabled(!ttsEnabled)}
-          className={`p-2 px-3 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition active:translate-x-0.5 active:translate-y-0.5 cursor-pointer ${
+          className={`btn-compact p-2 xs:px-3 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition active:translate-x-0.5 active:translate-y-0.5 cursor-pointer shrink-0 ${
             ttsEnabled
               ? 'bg-[#ff4d00] text-white'
               : 'bg-white text-black hover:bg-[#ccff00]'
@@ -274,7 +274,7 @@ export default function AIChatView({
               key={idx}
               type="button"
               onClick={() => handlePromptClick(cmd)}
-              className="px-3 py-1 text-xs uppercase tracking-wider font-black border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_#000] dark:shadow-[1.5px_1.5px_0px_#fff] bg-white dark:bg-[#202220] text-black dark:text-white hover:bg-[#ffe600] hover:text-black transition shrink-0 cursor-pointer"
+              className="btn-compact px-2.5 xs:px-3 py-1 text-[10px] xs:text-xs uppercase tracking-wider font-black border-2 border-black dark:border-white shadow-[1.5px_1.5px_0px_#000] dark:shadow-[1.5px_1.5px_0px_#fff] bg-white dark:bg-[#202220] text-black dark:text-white hover:bg-[#ffe600] hover:text-black transition shrink-0 cursor-pointer"
             >
               {cmd}
             </button>
@@ -283,12 +283,12 @@ export default function AIChatView({
       </div>
 
       {/* Input Form */}
-      <form onSubmit={handleSend} className="p-3 sm:p-4 border-t-2 border-black dark:border-white bg-white dark:bg-[#121312]">
-        <div className="flex items-center gap-2">
+      <form onSubmit={handleSend} className="p-2.5 xs:p-3 sm:p-4 border-t-2 border-black dark:border-white bg-white dark:bg-[#121312]">
+        <div className="flex items-center gap-1.5 xs:gap-2">
           <button
             type="button"
             onClick={toggleSpeechRecognition}
-            className={`p-2.5 xs:p-3 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] transition cursor-pointer shrink-0 ${
+            className={`btn-compact p-2.5 xs:p-3 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] transition cursor-pointer shrink-0 ${
               isListening
                 ? 'bg-[#ff4d00] text-white animate-pulse'
                 : 'bg-white dark:bg-[#202020] text-black dark:text-white hover:bg-[#ffe600] hover:text-black'
@@ -302,14 +302,14 @@ export default function AIChatView({
             type="text"
             value={inputText}
             onChange={e => setInputText(e.target.value)}
-            placeholder={isListening ? 'LISTENING TO FIELD AUDIO...' : 'ENTER DISPATCH INSTRUCTION...'}
+            placeholder={isListening ? 'LISTENING...' : 'ENTER INSTRUCTION...'}
             className="flex-1 min-w-0 px-3 xs:px-4 py-2.5 xs:py-3 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] text-xs font-black text-[#141514] dark:text-[#f4f3ef] placeholder-[#777] uppercase tracking-wider focus:outline-none"
           />
 
           <button
             type="submit"
             disabled={!inputText.trim() || isThinking}
-            className="px-3.5 xs:px-5 py-2.5 xs:py-3 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-wider transition disabled:opacity-40 flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="btn-compact px-3 xs:px-5 py-2.5 xs:py-3 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-wider transition disabled:opacity-40 flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <Send className="w-4 h-4 stroke-[2.5]" />
             <span className="hidden sm:inline">DISPATCH</span>

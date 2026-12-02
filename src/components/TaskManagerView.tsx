@@ -164,29 +164,29 @@ export default function TaskManagerView({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="space-y-8 pb-16 font-mono"
+      className="w-full min-w-0 space-y-6 sm:space-y-8 pb-16 font-mono"
     >
       {/* 1. Header & View Switcher */}
-      <div className="border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-white dark:bg-[#161816] p-4 xs:p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 transition-colors duration-200">
-        <div className="space-y-2">
-          <span className="bg-[#ff4d00] text-white px-2.5 py-0.5 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black uppercase tracking-widest inline-block">
+      <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white dark:bg-[#161816] p-3.5 xs:p-5 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 transition-colors duration-200 min-w-0">
+        <div className="space-y-2 min-w-0">
+          <span className="bg-[#ff4d00] text-white px-2.5 py-0.5 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[10px] xs:text-xs font-black uppercase tracking-widest inline-block">
             02 // FIELD OPERATIONS
           </span>
-          <h1 className="text-3xl xs:text-4xl sm:text-5xl font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
+          <h1 className="text-2xl xs:text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy break-words">
             Terrain & Tasks
           </h1>
-          <p className="text-[11px] sm:text-xs uppercase tracking-wider font-bold text-[#555] dark:text-[#aaa]">
+          <p className="text-[10px] xs:text-[11px] sm:text-xs uppercase tracking-wider font-bold text-[#555] dark:text-[#aaa]">
             MANAGE BACKLOG · ROUTE PRIORITIES · PACK ESSENTIALS
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 xs:gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto min-w-0">
           {/* Brutalist View Switcher Toggles */}
-          <div className="flex items-center gap-1 xs:gap-1.5 p-1 border-2 border-black dark:border-white bg-[#ece9df] dark:bg-[#121312] shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff]">
+          <div className="grid grid-cols-3 sm:flex items-center gap-1 xs:gap-1.5 p-1 border-2 border-black dark:border-white bg-[#ece9df] dark:bg-[#121312] shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] w-full sm:w-auto min-w-0">
             {[
-              { id: 'list', label: '01 // LIST' },
-              { id: 'kanban', label: '02 // BOARD' },
-              { id: 'calendar', label: '03 // CALENDAR' },
+              { id: 'list', label: '01 // LIST', shortLabel: 'LIST' },
+              { id: 'kanban', label: '02 // BOARD', shortLabel: 'BOARD' },
+              { id: 'calendar', label: '03 // CALENDAR', shortLabel: 'CALENDAR' },
             ].map(tab => {
               const isSelected = activeView === tab.id;
               return (
@@ -194,13 +194,14 @@ export default function TaskManagerView({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveView(tab.id as any)}
-                  className={`px-2 xs:px-3 py-1.5 text-[10px] xs:text-xs uppercase tracking-wider font-black transition-all cursor-pointer ${
+                  className={`btn-compact min-w-0 w-full sm:w-auto px-1.5 xs:px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-xs uppercase tracking-wider font-black transition-all cursor-pointer text-center ${
                     isSelected
                       ? 'bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000]'
                       : 'text-[#555] dark:text-[#aaa] hover:text-black dark:hover:text-white'
                   }`}
                 >
-                  {tab.label}
+                  <span className="sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               );
             })}
@@ -209,34 +210,34 @@ export default function TaskManagerView({
           <button
             type="button"
             onClick={onOpenNewTask}
-            className="px-3 xs:px-4 py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-xs uppercase tracking-wider font-black transition flex items-center gap-1.5 cursor-pointer"
+            className="btn-compact w-full sm:w-auto px-3 xs:px-4 py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 text-xs uppercase tracking-wider font-black transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
           >
-            <Plus className="w-4 h-4 stroke-[3]" /> + NEW TASK
+            <Plus className="w-4 h-4 stroke-[3]" /> NEW TASK
           </button>
         </div>
       </div>
 
       {/* 2. Search & Filter Bar */}
-      <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 sm:p-5 space-y-3">
-        <div className="flex flex-col md:flex-row gap-3">
+      <div className="border-[3px] border-black dark:border-white shadow-[4px_4px_0px_#000] sm:shadow-[5px_5px_0px_#000] dark:shadow-[4px_4px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-3 xs:p-4 sm:p-5 space-y-3 min-w-0">
+        <div className="flex flex-col md:flex-row gap-3 min-w-0">
           {/* Search Input */}
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-black dark:text-white stroke-[2.5]" />
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 absolute left-3 top-3 text-black dark:text-white stroke-[2.5]" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="SEARCH FIELD BACKLOG // TITLE, TAGS, DETAILS..."
-              className="w-full pl-10 pr-3 py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black text-[#141514] dark:text-[#f4f3ef] placeholder-[#777] focus:outline-none focus:bg-[#fffdf0] uppercase tracking-wider"
+              placeholder="SEARCH BACKLOG..."
+              className="w-full min-w-0 pl-9 pr-3 py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[11px] xs:text-xs font-black text-[#141514] dark:text-[#f4f3ef] placeholder-[#777] focus:outline-none focus:bg-[#fffdf0] uppercase tracking-wider"
             />
           </div>
 
           {/* Filter Dropdowns */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 text-xs">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 text-xs w-full md:w-auto min-w-0">
             <select
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value as any)}
-              className="px-3 py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
+              className="w-full sm:w-auto min-w-0 truncate px-2 xs:px-3 py-2 xs:py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[11px] xs:text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
             >
               <option value="all">ALL STATUS</option>
               <option value="pending">PENDING ONLY</option>
@@ -246,7 +247,7 @@ export default function TaskManagerView({
             <select
               value={priorityFilter}
               onChange={e => setPriorityFilter(e.target.value)}
-              className="px-3 py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
+              className="w-full sm:w-auto min-w-0 truncate px-2 xs:px-3 py-2 xs:py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[11px] xs:text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
             >
               <option value="all">ALL PRIORITIES</option>
               <option value="high">HIGH PRIORITY</option>
@@ -257,7 +258,7 @@ export default function TaskManagerView({
             <select
               value={categoryFilter}
               onChange={e => setCategoryFilter(e.target.value)}
-              className="px-3 py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
+              className="w-full sm:w-auto min-w-0 truncate px-2 xs:px-3 py-2 xs:py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[11px] xs:text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
             >
               <option value="all">ALL CATEGORIES</option>
               {CATEGORIES.map(c => (
@@ -268,7 +269,7 @@ export default function TaskManagerView({
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value as any)}
-              className="px-3 py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
+              className="w-full sm:w-auto min-w-0 truncate px-2 xs:px-3 py-2 xs:py-2.5 bg-white dark:bg-[#121312] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-[11px] xs:text-xs font-black text-[#141514] dark:text-[#f4f3ef] focus:outline-none uppercase tracking-wider cursor-pointer"
             >
               <option value="dueDate">SORT: DUE DATE</option>
               <option value="priority">SORT: PRIORITY</option>
@@ -278,13 +279,13 @@ export default function TaskManagerView({
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs font-black text-[#555] dark:text-[#aaa] uppercase tracking-widest pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] xs:text-xs font-black text-[#555] dark:text-[#aaa] uppercase tracking-widest pt-1">
           <span>SHOWING {filteredTasks.length} OF {tasks.length} TRAIL TASKS</span>
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="text-[#ff4d00] hover:underline cursor-pointer"
+              className="btn-compact text-[#ff4d00] hover:underline cursor-pointer"
             >
               CLEAR SEARCH FILTER
             </button>
@@ -414,7 +415,7 @@ export default function TaskManagerView({
                             <button
                               type="button"
                               onClick={() => toggleExpand(task.id)}
-                              className="text-[#ff4d00] hover:underline font-black flex items-center gap-1 cursor-pointer"
+                              className="btn-compact px-2 py-0.5 text-[#ff4d00] hover:underline font-black flex items-center gap-1 cursor-pointer text-[10px]"
                             >
                               ESSENTIALS ({task.subtasks.filter(s => s.completed).length}/{task.subtasks.length})
                               {isExpanded ? <ChevronUp className="w-3 h-3 stroke-[2.5]" /> : <ChevronDown className="w-3 h-3 stroke-[2.5]" />}
@@ -425,18 +426,18 @@ export default function TaskManagerView({
                     </div>
 
                     {/* Right: Pill Badge, Category & Actions */}
-                    <div className="flex items-center justify-between md:justify-end gap-2.5 sm:gap-6 pl-8 sm:pl-10 md:pl-0 shrink-0">
+                    <div className="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-4 pl-0 xs:pl-8 md:pl-0 shrink-0">
                       <span 
                         className={`px-2.5 sm:px-3 py-1 border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] xs:text-xs font-black uppercase tracking-wider ${pillBg}`}
                       >
                         {pillLabel}
                       </span>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 xs:gap-2">
                         <button
                           type="button"
                           onClick={() => onOpenEditTask(task)}
-                          className="p-1.5 border-2 border-black dark:border-white bg-[#ffe600] text-black shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
+                          className="btn-compact p-1.5 border-2 border-black dark:border-white bg-[#ffe600] text-black shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
                           title="Edit task"
                         >
                           <Edit3 className="w-4 h-4 stroke-[2.5]" />
@@ -447,14 +448,14 @@ export default function TaskManagerView({
                             <button
                               type="button"
                               onClick={() => handleDeleteConfirm(task.id)}
-                              className="px-2.5 py-1 text-xs font-black bg-[#ff4d00] text-white border-2 border-black shadow-[1.5px_1.5px_0px_#000] uppercase cursor-pointer"
+                              className="btn-compact px-2 py-1 text-[10px] font-black bg-[#ff4d00] text-white border-2 border-black shadow-[1.5px_1.5px_0px_#000] uppercase cursor-pointer"
                             >
                               CONFIRM
                             </button>
                             <button
                               type="button"
                               onClick={() => setDeletingId(null)}
-                              className="px-2 py-1 text-xs font-bold border-2 border-black bg-white text-black uppercase cursor-pointer"
+                              className="btn-compact px-2 py-1 text-[10px] font-bold border-2 border-black bg-white text-black uppercase cursor-pointer"
                             >
                               CANCEL
                             </button>
@@ -463,7 +464,7 @@ export default function TaskManagerView({
                           <button
                             type="button"
                             onClick={() => setDeletingId(task.id)}
-                            className="p-1.5 border-2 border-black dark:border-white bg-white dark:bg-[#202020] text-black dark:text-white hover:bg-[#ff4d00] hover:text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
+                            className="btn-compact p-1.5 border-2 border-black dark:border-white bg-white dark:bg-[#202020] text-black dark:text-white hover:bg-[#ff4d00] hover:text-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition cursor-pointer"
                             title="Delete task"
                           >
                             <Trash2 className="w-4 h-4 stroke-[2.5]" />
@@ -524,40 +525,40 @@ export default function TaskManagerView({
       {/* 4. VIEW 2: KANBAN BOARD VIEW */}
       {activeView === 'kanban' && (
         <div className="space-y-4">
-          <div className="grid grid-cols-4 md:hidden border-2 border-black dark:border-white bg-white dark:bg-[#121312] p-1 text-xs uppercase font-black shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]">
+          <div className="grid grid-cols-4 gap-1 md:hidden border-2 border-black dark:border-white bg-white dark:bg-[#121312] p-1 text-[10px] xs:text-xs uppercase font-black shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff]">
             <button
               type="button"
               onClick={() => setMobileKanbanCol('all')}
-              className={`py-1.5 transition cursor-pointer ${mobileKanbanCol === 'all' ? 'bg-[#ffe600] text-black border-2 border-black' : 'text-[#666]'}`}
+              className={`btn-compact min-w-0 px-1 py-1.5 text-[10px] transition cursor-pointer ${mobileKanbanCol === 'all' ? 'bg-[#ffe600] text-black border-2 border-black' : 'text-[#666]'}`}
             >
               ALL
             </button>
             <button
               type="button"
               onClick={() => setMobileKanbanCol('todo')}
-              className={`py-1.5 transition cursor-pointer ${mobileKanbanCol === 'todo' ? 'bg-[#ffe600] text-black border-2 border-black' : 'text-[#666]'}`}
+              className={`btn-compact min-w-0 px-1 py-1.5 text-[10px] transition cursor-pointer ${mobileKanbanCol === 'todo' ? 'bg-[#ffe600] text-black border-2 border-black' : 'text-[#666]'}`}
             >
               TODO ({kanbanColumns.todo.length})
             </button>
             <button
               type="button"
               onClick={() => setMobileKanbanCol('in_progress')}
-              className={`py-1.5 transition cursor-pointer ${mobileKanbanCol === 'in_progress' ? 'bg-[#ff4d00] text-white border-2 border-black' : 'text-[#666]'}`}
+              className={`btn-compact min-w-0 px-1 py-1.5 text-[10px] transition cursor-pointer ${mobileKanbanCol === 'in_progress' ? 'bg-[#ff4d00] text-white border-2 border-black' : 'text-[#666]'}`}
             >
               ACTIVE ({kanbanColumns.in_progress.length})
             </button>
             <button
               type="button"
               onClick={() => setMobileKanbanCol('completed')}
-              className={`py-1.5 transition cursor-pointer ${mobileKanbanCol === 'completed' ? 'bg-[#ccff00] text-black border-2 border-black' : 'text-[#666]'}`}
+              className={`btn-compact min-w-0 px-1 py-1.5 text-[10px] transition cursor-pointer ${mobileKanbanCol === 'completed' ? 'bg-[#ccff00] text-black border-2 border-black' : 'text-[#666]'}`}
             >
               DONE ({kanbanColumns.completed.length})
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {/* Column 1: TODO */}
-            <div className={`${mobileKanbanCol !== 'all' && mobileKanbanCol !== 'todo' ? 'hidden md:block' : ''} border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-5 space-y-4`}>
+            <div className={`${mobileKanbanCol !== 'all' && mobileKanbanCol !== 'todo' ? 'hidden md:block' : ''} border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 sm:p-5 space-y-4 min-w-0`}>
               <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-white">
                 <span className="bg-[#ffe600] text-black px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-widest">
                   01 // BACKLOG
@@ -565,30 +566,30 @@ export default function TaskManagerView({
                 <span className="font-mono text-xs font-black px-2 py-0.5 bg-black text-white dark:bg-white dark:text-black">{kanbanColumns.todo.length}</span>
               </div>
 
-              <div className="space-y-3 min-h-[250px]">
+              <div className="space-y-3 min-h-[200px] sm:min-h-[250px]">
                 {kanbanColumns.todo.map(task => (
                   <motion.div 
                     layout
                     key={task.id} 
-                    className="p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#202220] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#000] transition-all"
+                    className="p-3.5 sm:p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#202220] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#000] transition-all"
                   >
-                    <div className="flex items-center justify-between text-xs uppercase font-black">
-                      <span className="bg-[#ccff00] text-black px-1.5 py-0.5 border border-black text-[10px]">{task.category || 'GENERAL'}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs uppercase font-black">
+                      <span className="bg-[#ccff00] text-black px-1.5 py-0.5 border border-black text-[10px] truncate">{task.category || 'GENERAL'}</span>
                       <button
                         type="button"
                         onClick={() => onUpdateTask(task.id, { status: 'in_progress' })}
-                        className="hover:bg-[#ff4d00] hover:text-white px-2 py-0.5 border border-black text-[10px] font-black cursor-pointer transition"
+                        className="btn-compact hover:bg-[#ff4d00] hover:text-white px-2 py-0.5 border border-black text-[10px] font-black cursor-pointer transition shrink-0"
                       >
                         START &rarr;
                       </button>
                     </div>
-                    <h4 className="text-base font-black text-[#141514] dark:text-[#f4f3ef] uppercase">{task.title}</h4>
-                    <div className="flex items-center justify-between text-xs font-bold text-[#666] dark:text-[#aaa] pt-1">
-                      <span>{task.dueDate ? formatDate(task.dueDate) : 'NO DATE'}</span>
+                    <h4 className="text-sm sm:text-base font-black text-[#141514] dark:text-[#f4f3ef] uppercase break-words">{task.title}</h4>
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#666] dark:text-[#aaa] pt-1">
+                      <span className="truncate">{task.dueDate ? formatDate(task.dueDate) : 'NO DATE'}</span>
                       <button 
                         type="button"
                         onClick={() => handleCheckbox(task)} 
-                        className="px-2 py-0.5 bg-[#ffe600] text-black border border-black font-black flex items-center gap-1 hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer"
+                        className="btn-compact px-2 py-0.5 bg-[#ffe600] text-black border border-black font-black flex items-center gap-1 hover:-translate-x-0.5 hover:-translate-y-0.5 transition cursor-pointer text-[10px] shrink-0"
                       >
                         <Check className="w-3.5 h-3.5 stroke-[3]" /> DONE
                       </button>
@@ -599,7 +600,7 @@ export default function TaskManagerView({
             </div>
 
             {/* Column 2: IN PROGRESS */}
-            <div className={`${mobileKanbanCol !== 'all' && mobileKanbanCol !== 'in_progress' ? 'hidden md:block' : ''} border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fff5f0] dark:bg-[#1c1716] p-5 space-y-4`}>
+            <div className={`${mobileKanbanCol !== 'all' && mobileKanbanCol !== 'in_progress' ? 'hidden md:block' : ''} border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fff5f0] dark:bg-[#1c1716] p-4 sm:p-5 space-y-4 min-w-0`}>
               <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-white">
                 <span className="bg-[#ff4d00] text-white px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-widest">
                   02 // IN TRANSIT
@@ -607,30 +608,30 @@ export default function TaskManagerView({
                 <span className="font-mono text-xs font-black px-2 py-0.5 bg-[#ff4d00] text-white">{kanbanColumns.in_progress.length}</span>
               </div>
 
-              <div className="space-y-3 min-h-[250px]">
+              <div className="space-y-3 min-h-[200px] sm:min-h-[250px]">
                 {kanbanColumns.in_progress.map(task => (
                   <motion.div 
                     layout
                     key={task.id} 
-                    className="p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#202220] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#000] transition-all"
+                    className="p-3.5 sm:p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#202220] space-y-2 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#000] transition-all"
                   >
-                    <div className="flex items-center justify-between text-xs uppercase font-black">
-                      <span className="bg-[#ff4d00] text-white px-1.5 py-0.5 border border-black text-[10px]">{task.category || 'ACTIVE'}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs uppercase font-black">
+                      <span className="bg-[#ff4d00] text-white px-1.5 py-0.5 border border-black text-[10px] truncate">{task.category || 'ACTIVE'}</span>
                       <button
                         type="button"
                         onClick={() => handleCheckbox(task)}
-                        className="bg-[#ccff00] text-black px-2 py-0.5 border border-black text-[10px] font-black cursor-pointer hover:-translate-x-0.5 hover:-translate-y-0.5 transition"
+                        className="btn-compact bg-[#ccff00] text-black px-2 py-0.5 border border-black text-[10px] font-black cursor-pointer hover:-translate-x-0.5 hover:-translate-y-0.5 transition shrink-0"
                       >
                         RESOLVE &rarr;
                       </button>
                     </div>
-                    <h4 className="text-base font-black text-[#141514] dark:text-[#f4f3ef] uppercase">{task.title}</h4>
-                    <div className="flex items-center justify-between text-xs font-bold text-[#666] dark:text-[#aaa] pt-1">
-                      <span>{task.dueDate ? formatDate(task.dueDate) : 'NO DATE'}</span>
+                    <h4 className="text-sm sm:text-base font-black text-[#141514] dark:text-[#f4f3ef] uppercase break-words">{task.title}</h4>
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#666] dark:text-[#aaa] pt-1">
+                      <span className="truncate">{task.dueDate ? formatDate(task.dueDate) : 'NO DATE'}</span>
                       <button 
                         type="button"
                         onClick={() => onUpdateTask(task.id, { status: 'pending' })} 
-                        className="px-2 py-0.5 border border-black hover:bg-[#ffe600] font-black cursor-pointer transition text-[10px]"
+                        className="btn-compact px-2 py-0.5 border border-black hover:bg-[#ffe600] font-black cursor-pointer transition text-[10px] shrink-0"
                       >
                         &larr; BACKLOG
                       </button>
@@ -641,7 +642,7 @@ export default function TaskManagerView({
             </div>
 
             {/* Column 3: COMPLETED */}
-            <div className={`${mobileKanbanCol !== 'all' && mobileKanbanCol !== 'completed' ? 'hidden md:block' : ''} border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#f6fff0] dark:bg-[#161c16] p-5 space-y-4`}>
+            <div className={`${mobileKanbanCol !== 'all' && mobileKanbanCol !== 'completed' ? 'hidden md:block' : ''} border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#f6fff0] dark:bg-[#161c16] p-4 sm:p-5 space-y-4 min-w-0`}>
               <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-white">
                 <span className="bg-[#ccff00] text-black px-2.5 py-0.5 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-widest">
                   03 // RESOLVED
@@ -649,24 +650,24 @@ export default function TaskManagerView({
                 <span className="font-mono text-xs font-black px-2 py-0.5 bg-black text-white dark:bg-white dark:text-black">{kanbanColumns.completed.length}</span>
               </div>
 
-              <div className="space-y-3 min-h-[250px]">
+              <div className="space-y-3 min-h-[200px] sm:min-h-[250px]">
                 {kanbanColumns.completed.map(task => (
                   <motion.div 
                     layout
                     key={task.id} 
-                    className="p-4 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-[#f9f9f9] dark:bg-[#1c1c1c] opacity-80 space-y-2"
+                    className="p-3.5 sm:p-4 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-[#f9f9f9] dark:bg-[#1c1c1c] opacity-80 space-y-2"
                   >
-                    <div className="flex items-center justify-between text-xs uppercase font-black">
-                      <span className="text-[#888]">{task.category || 'RESOLVED'}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs uppercase font-black">
+                      <span className="text-[#888] truncate">{task.category || 'RESOLVED'}</span>
                       <button 
                         type="button"
                         onClick={() => handleCheckbox(task)} 
-                        className="px-2 py-0.5 border border-black hover:bg-[#ffe600] text-[10px] font-black cursor-pointer transition"
+                        className="btn-compact px-2 py-0.5 border border-black hover:bg-[#ffe600] text-[10px] font-black cursor-pointer transition shrink-0"
                       >
                         REOPEN
                       </button>
                     </div>
-                    <h4 className="text-base font-black line-through text-[#888] dark:text-[#777] uppercase">{task.title}</h4>
+                    <h4 className="text-sm sm:text-base font-black line-through text-[#888] dark:text-[#777] uppercase break-words">{task.title}</h4>
                   </motion.div>
                 ))}
               </div>
@@ -677,12 +678,12 @@ export default function TaskManagerView({
 
       {/* 5. VIEW 3: CALENDAR GRID VIEW */}
       {activeView === 'calendar' && (
-        <div className="border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-[#fffdf0] dark:bg-[#161816] p-6 space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-white">
-            <span className="bg-[#ffe600] text-black px-3 py-1 border-2 border-black shadow-[2px_2px_0px_#000] text-xs font-black uppercase tracking-widest">
+        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#161816] p-3.5 xs:p-5 sm:p-6 space-y-5 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">
+            <span className="bg-[#ffe600] text-black px-2.5 xs:px-3 py-1 border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] xs:text-xs font-black uppercase tracking-widest">
               EXPEDITION SCHEDULE // 4-DAY PROJECTION
             </span>
-            <span className="text-xs font-black text-[#555] dark:text-[#aaa]">CHRONOLOGICAL GROUPING</span>
+            <span className="text-[10px] xs:text-xs font-black text-[#555] dark:text-[#aaa]">CHRONOLOGICAL GROUPING</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

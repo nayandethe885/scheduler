@@ -85,7 +85,7 @@ export default function PhoneReminderTriggerBanner({
             <button
               type="button"
               onClick={() => onSnooze(activeAlert, 5)}
-              className="flex items-center gap-1 py-1.5 px-2.5 bg-white text-black hover:bg-[#fffdf0] text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] transition cursor-pointer"
+              className="btn-compact flex items-center gap-1 py-1.5 px-2.5 bg-white text-black hover:bg-[#fffdf0] text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] transition cursor-pointer"
               title="Snooze 5 minutes"
             >
               <RefreshCw className="w-3 h-3 stroke-[2.5]" />
@@ -95,7 +95,7 @@ export default function PhoneReminderTriggerBanner({
             <button
               type="button"
               onClick={() => onSnooze(activeAlert, 15)}
-              className="flex items-center gap-1 py-1.5 px-2.5 bg-white text-black hover:bg-[#fffdf0] text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] transition cursor-pointer"
+              className="btn-compact flex items-center gap-1 py-1.5 px-2.5 bg-white text-black hover:bg-[#fffdf0] text-xs font-black uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_#000] transition cursor-pointer"
               title="Snooze 15 minutes"
             >
               <RefreshCw className="w-3 h-3 stroke-[2.5]" />
@@ -106,7 +106,7 @@ export default function PhoneReminderTriggerBanner({
             <button
               type="button"
               onClick={handleGoogleCalendar}
-              className="py-1.5 px-2 bg-[#ff4d00] text-white hover:bg-[#e04400] text-xs font-black uppercase border-2 border-black shadow-[2px_2px_0px_#000] transition cursor-pointer"
+              className="btn-compact py-1.5 px-2 bg-[#ff4d00] text-white hover:bg-[#e04400] text-xs font-black uppercase border-2 border-black shadow-[2px_2px_0px_#000] transition cursor-pointer"
               title="Add to Google Calendar"
             >
               <Calendar className="w-3.5 h-3.5 stroke-[2.5]" />
