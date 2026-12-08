@@ -72,18 +72,18 @@ export default function Navbar({
   }, []);
 
   const navLinks = [
-    { id: 'dashboard', label: '01 / DASHBOARD' },
-    { id: 'tasks', label: '02 / TASKS' },
-    { id: 'focus', label: '03 / FOCUS LAB' },
-    { id: 'habits', label: '04 / HABITS' },
-    { id: 'ai', label: 'THE COPILOT ↗' },
+    { id: 'dashboard', label: '01 / DASHBOARD', compactLabel: '01 / DASHBOARD' },
+    { id: 'tasks', label: '02 / TASKS', compactLabel: '02 / TASKS' },
+    { id: 'focus', label: '03 / FOCUS LAB', compactLabel: '03 / FOCUS' },
+    { id: 'habits', label: '04 / HABITS', compactLabel: '04 / HABITS' },
+    { id: 'ai', label: 'THE COPILOT ↗', compactLabel: 'COPILOT ↗' },
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#f7f4eb] dark:bg-[#0e0f0e] border-b-[3px] border-black dark:border-white px-2.5 xs:px-3.5 sm:px-6 lg:px-8 py-2 sm:py-3 transition-colors duration-200 shadow-[0_4px_0_0_#000] dark:shadow-[0_4px_0_0_#fff]">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-1.5 xs:gap-2 sm:gap-4 font-mono min-w-0">
-        {/* Left: Brand / Mountain Contour Logo */}
-        <div className="flex items-center gap-1.5 xs:gap-2.5 shrink min-w-0">
+    <header className="@container sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#f7f4eb] dark:bg-[#0e0f0e] border-b-[3px] border-black dark:border-white px-2.5 xs:px-3.5 sm:px-5 @5xl:px-6 py-2.5 sm:py-3 transition-colors duration-200 shadow-[0_4px_0_0_#000] dark:shadow-[0_4px_0_0_#fff]">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 @5xl:gap-3 font-mono min-w-0">
+        {/* Left: Brand / Mountain Contour Logo (never squished) */}
+        <div className="flex items-center gap-1.5 xs:gap-2.5 shrink-0">
           {/* Universal Sidebar Toggle Button (Desktop & Mobile) */}
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -102,7 +102,7 @@ export default function Navbar({
 
           <button 
             onClick={() => onSelectTab('dashboard')}
-            className="btn-raw flex items-center gap-1.5 xs:gap-2 group text-left cursor-pointer min-w-0"
+            className="btn-raw flex items-center gap-1.5 xs:gap-2 group text-left cursor-pointer shrink-0"
           >
             {/* Trailhead Mountain Peak Glyph with Hover Tilt */}
             <motion.div 
@@ -123,44 +123,47 @@ export default function Navbar({
               </svg>
             </motion.div>
 
-            <div className="min-w-0">
+            <div className="shrink-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-xs xs:text-sm sm:text-base tracking-tighter uppercase text-[#141514] dark:text-[#f4f3ef] font-display-heavy truncate">
+                <span className="font-extrabold text-xs xs:text-sm sm:text-base tracking-tighter uppercase text-[#141514] dark:text-[#f4f3ef] font-display-heavy whitespace-nowrap">
                   TRAILHEAD
                 </span>
               </div>
-              <p className="font-bold text-[9px] sm:text-[10px] tracking-widest text-[#141514] dark:text-[#f4f3ef] uppercase hidden sm:block truncate">
+              <p className={`font-bold text-[9px] sm:text-[10px] tracking-widest text-[#141514] dark:text-[#f4f3ef] uppercase whitespace-nowrap ${
+                isSidebarOpen ? 'hidden @7xl:block' : 'hidden sm:block @5xl:hidden @7xl:block'
+              }`}>
                 SUPPLY CO. / DENVER
               </p>
             </div>
           </button>
         </div>
 
-        {/* Center: Technical Navigation with Neo-Brutalist Badges */}
-        <nav className="hidden xl:flex items-center gap-1.5 2xl:gap-3 shrink-0">
+        {/* Center: Technical Navigation (container-aware so it fits with or without Sidebar) */}
+        <nav className="hidden @5xl:flex items-center justify-center gap-1 @6xl:gap-1.5 @7xl:gap-2.5 shrink-0">
           {navLinks.map(link => {
             const isActive = activeTab === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => onSelectTab(link.id)}
-                className={`btn-tab relative text-[11px] 2xl:text-xs tracking-wider uppercase px-2.5 2xl:px-3 py-1.5 font-bold transition-all cursor-pointer ${
+                className={`btn-tab relative text-[10px] @6xl:text-[11px] @7xl:text-xs tracking-wider uppercase px-2 @6xl:px-2.5 @7xl:px-3 py-1.5 font-bold transition-all cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#ffe600] text-black border-2 border-black shadow-[3px_3px_0px_#000] -rotate-1 scale-105'
+                    ? 'bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] @6xl:shadow-[3px_3px_0px_#000] -rotate-1'
                     : 'text-[#141514] dark:text-[#f4f3ef] border-2 border-transparent hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-[#1a1b1a]'
                 }`}
               >
-                {link.label}
+                <span className="@6xl:hidden">{link.compactLabel}</span>
+                <span className="hidden @6xl:inline">{link.label}</span>
               </button>
             );
           })}
         </nav>
 
         {/* Right: Technical Stats, Clock, Switcher, Action Button */}
-        <div className="flex items-center gap-1 xs:gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 xs:gap-1.5 @6xl:gap-2 shrink-0">
           {/* Live MST Technical Clock Stamp */}
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-black border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600]">
-            <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse" />
+          <div className="hidden @2xl:flex @5xl:hidden @6xl:flex items-center gap-1.5 px-2 @7xl:px-2.5 py-1 text-[10px] @7xl:text-[11px] font-bold text-black border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600] whitespace-nowrap">
+            <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse shrink-0" />
             <span className="tracking-widest font-black">{time ? `${time} MST` : 'DENVER'}</span>
           </div>
 
@@ -207,13 +210,13 @@ export default function Navbar({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.94 }}
             onClick={onOpenInstallModal}
-            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 sm:px-3 py-1.5 bg-[#ccff00] hover:bg-[#b8e600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] sm:text-xs font-black uppercase tracking-wider transition cursor-pointer shrink-0"
+            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 @6xl:px-2.5 py-1.5 bg-[#ccff00] hover:bg-[#b8e600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] @6xl:text-xs font-black uppercase tracking-wider transition cursor-pointer shrink-0 whitespace-nowrap"
             title="Download & Install Trailhead as Desktop or Mobile App"
             aria-label="Install App"
           >
             <Download className="w-3.5 h-3.5 stroke-[3] animate-bounce shrink-0" />
             <span className="hidden xs:inline">INSTALL</span>
-            <span className="hidden sm:inline">APP</span>
+            <span className="hidden @7xl:inline">APP</span>
           </motion.button>
 
           {/* Settings / Configuration */}
@@ -229,13 +232,13 @@ export default function Navbar({
 
           {/* Authenticated Explorer Callsign Badge & Sign Out */}
           {user && (
-            <div className="hidden lg:flex items-center gap-1.5 pl-1 border-l-2 border-black/30 dark:border-white/30">
+            <div className="hidden @3xl:flex @5xl:hidden @7xl:flex items-center gap-1.5 pl-1 border-l-2 border-black/30 dark:border-white/30">
               <div 
-                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[11px] font-black uppercase tracking-wider"
+                className="flex items-center gap-1.5 px-2 py-1 bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] @7xl:text-[11px] font-black uppercase tracking-wider"
                 title={`Signed in as ${user.email}`}
               >
                 <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse shrink-0" />
-                <span className="max-w-[80px] xl:max-w-[110px] truncate">{user.name}</span>
+                <span className="max-w-[80px] truncate">{user.name}</span>
               </div>
 
               <motion.button
@@ -255,11 +258,11 @@ export default function Navbar({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={onOpenNewTask}
-            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 xs:px-2.5 sm:px-4 py-1.5 sm:py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-mono text-[10px] sm:text-xs uppercase tracking-wider font-extrabold transition cursor-pointer shrink-0"
+            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 xs:px-2.5 @6xl:px-3.5 py-1.5 sm:py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-mono text-[10px] @6xl:text-xs uppercase tracking-wider font-extrabold transition cursor-pointer shrink-0 whitespace-nowrap"
             title="Create new task"
           >
             <Plus className="w-3.5 h-3.5 xs:w-4 xs:h-4 stroke-[3] shrink-0" />
-            <span className="hidden sm:inline">NEW</span>
+            <span className="hidden @6xl:inline">NEW</span>
             <span className="hidden xs:inline">TASK</span>
           </motion.button>
         </div>
