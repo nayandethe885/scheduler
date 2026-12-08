@@ -257,7 +257,7 @@ export default function DashboardView({
       <motion.section 
         ref={heroAreaRef}
         variants={itemVariants}
-        className="relative overflow-hidden border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white dark:bg-[#161816] p-3.5 xs:p-5 sm:p-10 lg:p-12 transition-colors duration-200 min-w-0"
+        className="relative overflow-hidden border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white/84 dark:bg-[#161816]/84 backdrop-blur-[3px] p-3.5 xs:p-5 sm:p-10 lg:p-12 transition-colors duration-200 min-w-0"
       >
         {/* Interactive GSAP Spotlight Light (User's Motion Graphic) */}
         <div
@@ -484,7 +484,7 @@ export default function DashboardView({
         </div>
 
         {/* Trailhead Neo-Brutalist Task Container */}
-        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white dark:bg-[#161816] divide-y-[2.5px] divide-black dark:divide-white">
+        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white/86 dark:bg-[#161816]/86 backdrop-blur-[2px] divide-y-[2.5px] divide-black dark:divide-white">
           {(filterTodayOnly ? todayTasks : tasks).length === 0 ? (
             <motion.div 
               initial={{ opacity: 0 }}
@@ -635,7 +635,7 @@ export default function DashboardView({
       {/* 4. EXPEDITION ALERTS & COPILOT DISPATCH */}
       <motion.section variants={itemVariants} className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6 min-w-0">
         {/* Left: Upcoming Expedition Reminders */}
-        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
+        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0]/86 dark:bg-[#181a18]/86 backdrop-blur-[2px] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">
             <div className="space-y-1 min-w-0">
               <span className="bg-[#00e5ff] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] font-mono text-[10px] xs:text-xs font-black uppercase tracking-widest inline-block">
@@ -716,7 +716,7 @@ export default function DashboardView({
         </div>
 
         {/* Right: Quick Copilot Natural Language Dispatch */}
-        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffbf0] dark:bg-[#181a18] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
+        <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffbf0]/86 dark:bg-[#181a18]/86 backdrop-blur-[2px] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">
             <div className="space-y-1 min-w-0">
               <span className="bg-[#ffe600] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] font-mono text-[10px] xs:text-xs font-black uppercase tracking-widest inline-block">

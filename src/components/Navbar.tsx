@@ -90,7 +90,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="@container sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#f7f4eb] dark:bg-[#0e0f0e] border-b-[3px] border-black dark:border-white px-2.5 xs:px-3.5 sm:px-5 @5xl:px-6 py-2.5 sm:py-3 transition-colors duration-200 shadow-[0_4px_0_0_#000] dark:shadow-[0_4px_0_0_#fff]">
+    <header className="@container sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#f7f4eb]/90 dark:bg-[#0e0f0e]/90 backdrop-blur-sm border-b-[3px] border-black dark:border-white px-2.5 xs:px-3.5 sm:px-5 @5xl:px-6 py-2.5 sm:py-3 transition-colors duration-200 shadow-[0_4px_0_0_#000] dark:shadow-[0_4px_0_0_#fff]">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 @5xl:gap-3 font-mono min-w-0">
         {/* Left: Brand / Mountain Contour Logo (never squished) */}
         <div className="flex items-center gap-1.5 xs:gap-2.5 shrink-0">

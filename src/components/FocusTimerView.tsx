@@ -102,7 +102,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
       className="max-w-5xl mx-auto space-y-8 pb-16 font-mono"
     >
       {/* 1. Header */}
-      <div className="border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-white dark:bg-[#161816] p-4 xs:p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 transition-colors duration-200">
+      <div className="border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-white/84 dark:bg-[#161816]/84 backdrop-blur-[3px] p-4 xs:p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 transition-colors duration-200">
         <div className="space-y-2">
           <span className="bg-[#ff4d00] text-white px-2.5 py-0.5 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] text-xs font-black uppercase tracking-widest inline-block">
             03 // EXPEDITION CHRONOMETER
@@ -124,7 +124,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Stopwatch Readout */}
-        <div className="lg:col-span-2 border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 xs:p-6 sm:p-10 flex flex-col items-center justify-center space-y-6 sm:space-y-8 text-center relative overflow-hidden">
+        <div className="lg:col-span-2 border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] bg-[#fffdf0]/86 dark:bg-[#181a18]/86 backdrop-blur-[2px] p-4 xs:p-6 sm:p-10 flex flex-col items-center justify-center space-y-6 sm:space-y-8 text-center relative overflow-hidden">
           {/* Background Ambient Pulse when timer is running */}
           {isRunning && (
             <motion.div

@@ -47,7 +47,7 @@ export default function AestheticSpotlight() {
   return (
     <div
       ref={lightRef}
-      className="pointer-events-none fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full z-10 opacity-0 blur-3xl transition-opacity duration-200"
+      className="pointer-events-none fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full z-[1] opacity-0 blur-3xl transition-opacity duration-200"
       style={{
         background:
           'radial-gradient(circle, rgba(217, 83, 38, 0.18) 0%, rgba(217, 83, 38, 0.07) 35%, rgba(217, 83, 38, 0.015) 60%, transparent 80%)',

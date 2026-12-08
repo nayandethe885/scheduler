@@ -130,7 +130,7 @@ export default function AIChatView({
   };
 
   return (
-    <div className="flex flex-col w-full min-w-0 h-[calc(100dvh-175px)] sm:h-[calc(100vh-140px)] max-h-[850px] border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] overflow-hidden animate-fadeIn font-mono transition-colors duration-200">
+    <div className="flex flex-col w-full min-w-0 h-[calc(100dvh-175px)] sm:h-[calc(100vh-140px)] max-h-[850px] border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] sm:shadow-[6px_6px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0]/88 dark:bg-[#181a18]/88 backdrop-blur-[3px] overflow-hidden animate-fadeIn font-mono transition-colors duration-200">
       {/* Console Header */}
       <div className="flex items-center justify-between gap-2 px-3 xs:px-4 sm:px-6 py-3 sm:py-4 border-b-2 border-black dark:border-white bg-[#ffe600] text-black min-w-0">
         <div className="flex items-center gap-2 xs:gap-3 min-w-0">

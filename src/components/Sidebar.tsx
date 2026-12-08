@@ -97,7 +97,7 @@ export default function Sidebar({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full overflow-y-auto bg-[#f7f4eb] dark:bg-[#0e0f0e] border-r-[3px] border-black dark:border-white p-5 text-[#141514] dark:text-[#f4f3ef] transition-colors duration-200 font-mono">
+    <div className="flex flex-col h-full overflow-y-auto bg-[#f7f4eb]/90 dark:bg-[#0e0f0e]/90 backdrop-blur-sm border-r-[3px] border-black dark:border-white p-5 text-[#141514] dark:text-[#f4f3ef] transition-colors duration-200 font-mono">
       {/* Brand Header & Close Button */}
       <div className="flex items-center justify-between pb-5 mb-5 border-b-[2.5px] border-black dark:border-white">
         <div className="flex items-center gap-3">

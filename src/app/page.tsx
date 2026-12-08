@@ -477,7 +477,7 @@ export default function LifeOSApp() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center aesthetic-bg font-mono p-4 text-center select-none">
+      <div className="min-h-screen relative z-10 flex flex-col items-center justify-center font-mono p-4 text-center select-none">
         <div className="w-12 h-12 border-4 border-black dark:border-white border-t-[#ff4d00] animate-spin mb-4 shadow-[4px_4px_0px_#000]" />
         <div className="text-sm font-extrabold uppercase tracking-widest text-[#141514] dark:text-[#f4f3ef]">
           INITIALIZING BASE STATION TELEMETRY...
@@ -491,7 +491,7 @@ export default function LifeOSApp() {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col aesthetic-bg text-[#141514] dark:text-[#f4f3ef] transition-colors duration-200 relative">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col text-[#141514] dark:text-[#f4f3ef] transition-colors duration-200 relative z-10">
       {/* Global Interactive GSAP Mouse Spotlight */}
       <AestheticSpotlight />
 

@@ -102,7 +102,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip overflow-y-auto relative flex items-center justify-center p-3 xs:p-4 sm:p-6 lg:p-8 aesthetic-bg text-[#141514] dark:text-[#f4f3ef] font-mono">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip overflow-y-auto relative z-10 flex items-center justify-center p-3 xs:p-4 sm:p-6 lg:p-8 text-[#141514] dark:text-[#f4f3ef] font-mono">
       {/* Background Interactive Topographic Elevation Motion Graphic */}
       <TerrainCanvas className="opacity-40 dark:opacity-60 pointer-events-none" />
 
@@ -199,7 +199,7 @@ export default function AuthView({ onSuccess }: AuthViewProps) {
 
         {/* Right Column: Neo-Brutalist Authentication Form Card */}
         <div className="lg:col-span-7 order-1 lg:order-2 w-full">
-          <div className="bg-white dark:bg-[#161816] border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] p-4 xs:p-6 sm:p-8 relative">
+          <div className="bg-white/88 dark:bg-[#161816]/88 backdrop-blur-[3px] border-[3px] border-black dark:border-white shadow-[6px_6px_0px_#000] dark:shadow-[6px_6px_0px_#fff] p-4 xs:p-6 sm:p-8 relative">
             {/* Top Switcher Tabs */}
             <div className="flex border-b-[3px] border-black dark:border-white -mt-4 -mx-4 xs:-mt-6 xs:-mx-6 sm:-mt-8 sm:-mx-8 mb-5 sm:mb-6 bg-[#f7f4eb] dark:bg-[#0e0f0e]">
               <button
