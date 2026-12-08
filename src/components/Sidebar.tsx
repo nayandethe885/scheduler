@@ -297,7 +297,7 @@ export default function Sidebar({
             animate={{ width: 256, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="hidden lg:block shrink-0 h-[calc(100vh-61px)] sticky top-[61px] overflow-hidden z-30"
+            className="hidden lg:block shrink-0 h-screen sticky top-0 overflow-hidden z-30"
           >
             <div className="w-64 h-full">
               {sidebarContent}

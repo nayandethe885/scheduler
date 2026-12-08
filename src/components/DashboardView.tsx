@@ -272,7 +272,7 @@ export default function DashboardView({
         {/* Procedural Dynamic Topographic Elevation Waves Canvas Motion Graphic */}
         <TerrainCanvas className="opacity-75 dark:opacity-85" />
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-end justify-between gap-6 sm:gap-8">
           <div className="space-y-3 sm:space-y-4 max-w-2xl">
             {/* Animated Neo-Brutalist Sticker Kicker */}
             <div className="flex flex-wrap items-center gap-2 xs:gap-2.5 text-[10px] xs:text-xs font-black">
@@ -291,7 +291,7 @@ export default function DashboardView({
             </div>
 
             {/* Massive Chunky Typography with Motion Stagger (Image 3) */}
-            <h1 className="text-3xl xs:text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tighter uppercase leading-[0.95] text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
+            <h1 className="text-3xl xs:text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tighter uppercase leading-[0.95] text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
               <motion.span 
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -326,13 +326,13 @@ export default function DashboardView({
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4 sm:gap-5 font-mono text-xs text-[#141514] dark:text-[#f4f3ef] shrink-0 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row xl:flex-col items-start xl:items-end justify-between gap-4 sm:gap-5 font-mono text-xs text-[#141514] dark:text-[#f4f3ef] shrink-0 w-full xl:w-auto"
           >
             {/* Live Gyroscopic Compass HUD */}
-            <CompassHUD className="self-start lg:self-end scale-90 sm:scale-100 origin-left lg:origin-right" />
+            <CompassHUD className="self-start xl:self-end scale-90 sm:scale-100 origin-left xl:origin-right" />
 
-            <div className="text-left lg:text-right space-y-1 min-w-0 max-w-full">
-              <div className="text-[#141514] dark:text-[#f4f3ef] font-black tracking-wider sm:tracking-widest uppercase flex items-center lg:justify-end gap-1.5 sm:gap-2 text-[10px] sm:text-xs break-words">
+            <div className="text-left xl:text-right space-y-1 min-w-0 max-w-full">
+              <div className="text-[#141514] dark:text-[#f4f3ef] font-black tracking-wider sm:tracking-widest uppercase flex items-center xl:justify-end gap-1.5 sm:gap-2 text-[10px] sm:text-xs break-words">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff4d00] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff4d00]" />
@@ -633,7 +633,7 @@ export default function DashboardView({
       </motion.section>
 
       {/* 4. EXPEDITION ALERTS & COPILOT DISPATCH */}
-      <motion.section variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 min-w-0">
+      <motion.section variants={itemVariants} className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6 min-w-0">
         {/* Left: Upcoming Expedition Reminders */}
         <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-[#fffdf0] dark:bg-[#181a18] p-4 xs:p-5 sm:p-6 space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">

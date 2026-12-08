@@ -129,9 +129,7 @@ export default function Navbar({
                   TRAILHEAD
                 </span>
               </div>
-              <p className={`font-bold text-[9px] sm:text-[10px] tracking-widest text-[#141514] dark:text-[#f4f3ef] uppercase whitespace-nowrap ${
-                isSidebarOpen ? 'hidden @7xl:block' : 'hidden sm:block @5xl:hidden @7xl:block'
-              }`}>
+              <p className="font-bold text-[9px] sm:text-[10px] tracking-widest text-[#141514] dark:text-[#f4f3ef] uppercase whitespace-nowrap hidden @xl:block @5xl:hidden">
                 SUPPLY CO. / DENVER
               </p>
             </div>
@@ -139,14 +137,14 @@ export default function Navbar({
         </div>
 
         {/* Center: Technical Navigation (container-aware so it fits with or without Sidebar) */}
-        <nav className="hidden @5xl:flex items-center justify-center gap-1 @6xl:gap-1.5 @7xl:gap-2.5 shrink-0">
+        <nav className="hidden @5xl:flex items-center justify-center gap-1 @6xl:gap-1.5 @7xl:gap-2 shrink-0">
           {navLinks.map(link => {
             const isActive = activeTab === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => onSelectTab(link.id)}
-                className={`btn-tab relative text-[10px] @6xl:text-[11px] @7xl:text-xs tracking-wider uppercase px-2 @6xl:px-2.5 @7xl:px-3 py-1.5 font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`btn-tab relative text-[10px] @6xl:text-[11px] @7xl:text-xs tracking-wider uppercase px-2 @6xl:px-2.5 py-1.5 font-bold transition-all cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] @6xl:shadow-[3px_3px_0px_#000] -rotate-1'
                     : 'text-[#141514] dark:text-[#f4f3ef] border-2 border-transparent hover:border-black dark:hover:border-white hover:bg-white dark:hover:bg-[#1a1b1a]'
@@ -161,8 +159,8 @@ export default function Navbar({
 
         {/* Right: Technical Stats, Clock, Switcher, Action Button */}
         <div className="flex items-center gap-1 xs:gap-1.5 @6xl:gap-2 shrink-0">
-          {/* Live MST Technical Clock Stamp */}
-          <div className="hidden @2xl:flex @5xl:hidden @6xl:flex items-center gap-1.5 px-2 @7xl:px-2.5 py-1 text-[10px] @7xl:text-[11px] font-bold text-black border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600] whitespace-nowrap">
+          {/* Live MST Technical Clock Stamp (shown when center nav is hidden so it never crowds) */}
+          <div className="hidden @2xl:flex @5xl:hidden items-center gap-1.5 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-black border-2 border-black shadow-[2px_2px_0px_#000] bg-[#ffe600] whitespace-nowrap">
             <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse shrink-0" />
             <span className="tracking-widest font-black">{time ? `${time} MST` : 'DENVER'}</span>
           </div>
@@ -198,7 +196,7 @@ export default function Navbar({
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onOpenNewReminder}
-            className="btn-compact hidden md:flex p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
+            className="btn-compact hidden @lg:flex p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-black dark:text-white cursor-pointer"
             title="Add field reminder"
             aria-label="Add reminder"
           >
@@ -216,7 +214,7 @@ export default function Navbar({
           >
             <Download className="w-3.5 h-3.5 stroke-[3] animate-bounce shrink-0" />
             <span className="hidden xs:inline">INSTALL</span>
-            <span className="hidden @7xl:inline">APP</span>
+            <span className="hidden @2xl:inline @5xl:hidden">APP</span>
           </motion.button>
 
           {/* Settings / Configuration */}
@@ -230,15 +228,17 @@ export default function Navbar({
             <Sliders className="w-3.5 h-3.5 xs:w-4 xs:h-4 stroke-[2.5]" />
           </motion.button>
 
-          {/* Authenticated Explorer Callsign Badge & Sign Out */}
+          {/* Authenticated Explorer Callsign Badge & Sign Out (hidden when open sidebar already shows it) */}
           {user && (
-            <div className="hidden @3xl:flex @5xl:hidden @7xl:flex items-center gap-1.5 pl-1 border-l-2 border-black/30 dark:border-white/30">
+            <div className={`items-center gap-1.5 pl-1 border-l-2 border-black/30 dark:border-white/30 ${
+              isSidebarOpen ? 'hidden @3xl:flex @5xl:hidden' : 'hidden @3xl:flex @5xl:hidden @7xl:flex'
+            }`}>
               <div 
-                className="flex items-center gap-1.5 px-2 py-1 bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] @7xl:text-[11px] font-black uppercase tracking-wider"
+                className="flex items-center gap-1.5 px-2 py-1 bg-[#ffe600] text-black border-2 border-black shadow-[2px_2px_0px_#000] text-[10px] font-black uppercase tracking-wider"
                 title={`Signed in as ${user.email}`}
               >
                 <span className="w-2 h-2 rounded-full bg-[#ff4d00] animate-pulse shrink-0" />
-                <span className="max-w-[80px] truncate">{user.name}</span>
+                <span className="max-w-[72px] truncate">{user.name}</span>
               </div>
 
               <motion.button
@@ -258,7 +258,7 @@ export default function Navbar({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={onOpenNewTask}
-            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 xs:px-2.5 @6xl:px-3.5 py-1.5 sm:py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-mono text-[10px] @6xl:text-xs uppercase tracking-wider font-extrabold transition cursor-pointer shrink-0 whitespace-nowrap"
+            className="btn-compact flex items-center gap-1 xs:gap-1.5 px-2 xs:px-2.5 @6xl:px-3 py-1.5 sm:py-2 bg-[#ff4d00] hover:bg-[#e04400] text-white border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] dark:shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-mono text-[10px] @6xl:text-xs uppercase tracking-wider font-extrabold transition cursor-pointer shrink-0 whitespace-nowrap"
             title="Create new task"
           >
             <Plus className="w-3.5 h-3.5 xs:w-4 xs:h-4 stroke-[3] shrink-0" />

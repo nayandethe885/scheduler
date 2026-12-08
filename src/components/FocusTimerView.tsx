@@ -162,7 +162,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
 
           {/* Huge Monospace Digital Chronometer Display */}
           <div className="relative py-2 sm:py-4 flex flex-col items-center justify-center w-full">
-            <div className="text-5xl xs:text-7xl sm:text-9xl font-black tracking-tight text-[#141514] dark:text-[#f4f3ef] leading-none select-none font-mono">
+            <div className="text-5xl xs:text-7xl md:text-8xl xl:text-9xl font-black tracking-tight text-[#141514] dark:text-[#f4f3ef] leading-none select-none font-mono tabular-nums">
               {formatSeconds(timeLeft)}
             </div>
             

@@ -686,7 +686,7 @@ export default function TaskManagerView({
             <span className="text-[10px] xs:text-xs font-black text-[#555] dark:text-[#aaa]">CHRONOLOGICAL GROUPING</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {calendarDays.map(({ offset, dateKey, label }) => {
               const dayTasks = tasks.filter(t => t.dueDate === dateKey);
 
