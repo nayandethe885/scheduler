@@ -6,24 +6,22 @@ import {
   Search, 
   Plus, 
   Bell, 
-  Menu, 
   Sun, 
   Moon,
   Sliders,
-  PanelLeft,
-  PanelLeftClose,
   LogOut,
-  User,
   Download,
 } from 'lucide-react';
 import { UserProfile } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
+import HamburgerToggle from '@/components/HamburgerToggle';
 
 interface NavbarProps {
   profile: UserProfile;
   activeTab?: string;
   isSidebarOpen?: boolean;
+  isMobileSidebarOpen?: boolean;
   onToggleSidebar?: () => void;
   onOpenNewTask: () => void;
   onOpenNewReminder: () => void;
@@ -39,6 +37,7 @@ export default function Navbar({
   profile,
   activeTab = 'dashboard',
   isSidebarOpen = true,
+  isMobileSidebarOpen = false,
   onToggleSidebar,
   onOpenNewTask,
   onOpenNewReminder,
@@ -50,8 +49,19 @@ export default function Navbar({
   completionRate,
 }: NavbarProps) {
   const [time, setTime] = useState<string>('');
+  const [isDesktop, setIsDesktop] = useState<boolean>(false);
   const { theme, toggleTheme } = useTheme();
   const { user, signOut } = useAuth();
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const updateMatch = () => setIsDesktop(mq.matches);
+    updateMatch();
+    mq.addEventListener('change', updateMatch);
+    return () => mq.removeEventListener('change', updateMatch);
+  }, []);
+
+  const isDrawerOrSidebarOpen = isDesktop ? isSidebarOpen : isMobileSidebarOpen;
 
   useEffect(() => {
     const updateDateTime = () => {
@@ -84,21 +94,14 @@ export default function Navbar({
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 @5xl:gap-3 font-mono min-w-0">
         {/* Left: Brand / Mountain Contour Logo (never squished) */}
         <div className="flex items-center gap-1.5 xs:gap-2.5 shrink-0">
-          {/* Universal Sidebar Toggle Button (Desktop & Mobile) */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.92 }}
-            onClick={onToggleSidebar || onToggleSidebarMobile}
-            className="btn-compact p-1.5 xs:p-2 bg-white dark:bg-[#1c1e1c] border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-[#141514] dark:text-[#f4f3ef] cursor-pointer shrink-0"
-            aria-label={isSidebarOpen ? 'Collapse sidebar' : 'Open sidebar'}
-            title={isSidebarOpen ? 'Collapse sidebar (Ctrl+\\)' : 'Open sidebar (Ctrl+\\)'}
-          >
-            {isSidebarOpen ? (
-              <PanelLeftClose className="w-4 h-4 xs:w-5 xs:h-5 text-[#ff4d00]" />
-            ) : (
-              <PanelLeft className="w-4 h-4 xs:w-5 xs:h-5 text-[#141514] dark:text-[#f4f3ef]" />
-            )}
-          </motion.button>
+          {/* Universal Animated Hamburger Sidebar Toggle (Desktop & Mobile) */}
+          <HamburgerToggle
+            checked={isDrawerOrSidebarOpen}
+            onChange={onToggleSidebar || onToggleSidebarMobile}
+            ariaLabel={isDrawerOrSidebarOpen ? 'Collapse sidebar' : 'Open sidebar'}
+            title={isDrawerOrSidebarOpen ? 'Collapse sidebar (Ctrl+\\)' : 'Open sidebar (Ctrl+\\)'}
+            className="shrink-0"
+          />
 
           <button 
             onClick={() => onSelectTab('dashboard')}

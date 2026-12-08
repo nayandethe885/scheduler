@@ -515,6 +515,7 @@ export default function LifeOSApp() {
             profile={profile}
             activeTab={activeTab}
             isSidebarOpen={isSidebarOpen}
+            isMobileSidebarOpen={isMobileSidebarOpen}
             onToggleSidebar={handleToggleSidebar}
             onOpenNewTask={() => {
               setEditingTask(null);

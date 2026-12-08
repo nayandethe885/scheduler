@@ -241,6 +241,62 @@ button:not(.btn-raw):not(.checkbox-btn):not(.habit-day-btn):not(.btn-tab)[class*
   width: 100%;
 }
 
+/*
+ * From Uiverse.io by JulanDeAlb - https://uiverse.io/JulanDeAlb/tall-swan-6
+ * MIT License, Copyright (c) JulanDeAlb (JulanDeAlb)
+ */
+.uiverse-hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 10px;
+  border: 2px solid #fafafa;
+  background: #252525;
+  box-shadow: 3px 3px #fafafa;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  user-select: none;
+}
+
+.uiverse-hamburger:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.uiverse-hamburger input {
+  display: none;
+}
+
+.uiverse-hamburger svg {
+  height: 1.75em;
+  width: 1.75em;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.uiverse-hamburger-line {
+  fill: none;
+  stroke: #fafafa;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+              stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.uiverse-hamburger-line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+
+.uiverse-hamburger input:checked + svg {
+  transform: rotate(-45deg);
+}
+
+.uiverse-hamburger input:checked + svg .uiverse-hamburger-line-top-bottom {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+
 /* Neo-Brutalist Sticker Badges */
 .brutal-badge {
   border: 2px solid var(--border-main);
