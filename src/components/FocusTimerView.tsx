@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Play, 
   Pause, 
@@ -11,9 +11,13 @@ import {
   Wind, 
   Radio, 
   Flame,
-  Compass
+  Compass,
+  Save,
+  Check,
+  Trash2,
+  Database
 } from 'lucide-react';
-import { Task } from '@/types';
+import { Task, FocusSession } from '@/types';
 import { ambientSound } from '@/lib/ambient-sound';
 import { sound } from '@/lib/sound';
 
@@ -22,7 +26,7 @@ interface FocusTimerViewProps {
   onCompleteTask: (task: Task) => Promise<void>;
 }
 
-export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerViewProps) {
+export default function FocusTimerView({ tasks }: FocusTimerViewProps) {
   const [mode, setMode] = useState<'focus' | 'shortBreak' | 'longBreak'>('focus');
   const [duration, setDuration] = useState(25 * 60);
   const [timeLeft, setTimeLeft] = useState(25 * 60);
@@ -30,8 +34,59 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
   const [selectedTaskId, setSelectedTaskId] = useState<string>('');
   const [ambientTrack, setAmbientTrack] = useState<'none' | 'rain' | 'whitenoise' | 'drone'>('none');
   const [completedSessions, setCompletedSessions] = useState(0);
+  const [savedSessions, setSavedSessions] = useState<FocusSession[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
 
   const pendingTasks = tasks.filter(t => t.status !== 'completed');
+
+  const fetchSessions = useCallback(async () => {
+    try {
+      const res = await fetch('/api/focus').then(r => r.json());
+      if (res.success && Array.isArray(res.sessions)) {
+        setSavedSessions(res.sessions);
+        const focusCount = res.sessions.filter(
+          (s: FocusSession) => s.mode === 'focus' && (s.completed || s.elapsedSeconds > 0)
+        ).length;
+        setCompletedSessions(focusCount);
+      }
+    } catch (err) {
+      console.error('Failed to load focus sessions:', err);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchSessions();
+  }, [fetchSessions]);
+
+  const persistSessionToDb = useCallback(
+    async (completedFlag: boolean) => {
+      const linkedTask = tasks.find(t => t.id === selectedTaskId);
+      const elapsedSeconds = completedFlag ? duration : Math.max(0, duration - timeLeft);
+
+      const res = await fetch('/api/focus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode,
+          durationSeconds: duration,
+          elapsedSeconds,
+          taskId: linkedTask?.id,
+          taskTitle: linkedTask?.title,
+          ambientTrack,
+          completed: completedFlag,
+        }),
+      }).then(r => r.json());
+
+      if (res.success && res.session) {
+        setSavedSessions(prev => [res.session, ...prev]);
+        if (mode === 'focus' && (completedFlag || elapsedSeconds > 0)) {
+          setCompletedSessions(prev => prev + 1);
+        }
+      }
+    },
+    [tasks, selectedTaskId, duration, timeLeft, mode, ambientTrack]
+  );
 
   const handleSelectMode = (newMode: 'focus' | 'shortBreak' | 'longBreak') => {
     setIsRunning(false);
@@ -42,7 +97,7 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
   };
 
   useEffect(() => {
-    let timer: any;
+    let timer: ReturnType<typeof setInterval> | undefined;
     if (isRunning && timeLeft > 0) {
       timer = setInterval(() => {
         setTimeLeft(prev => prev - 1);
@@ -50,8 +105,8 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
     } else if (isRunning && timeLeft === 0) {
       setIsRunning(false);
       sound.playNotification();
+      persistSessionToDb(true).catch(() => {});
       if (mode === 'focus') {
-        setCompletedSessions(prev => prev + 1);
         try {
           confetti({
             particleCount: 50,
@@ -62,8 +117,39 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
         } catch {}
       }
     }
-    return () => clearInterval(timer);
-  }, [isRunning, timeLeft, mode]);
+    return () => {
+      if (timer) clearInterval(timer);
+    };
+  }, [isRunning, timeLeft, mode, persistSessionToDb]);
+
+  const handleSaveSession = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    sound.playClick();
+    try {
+      await persistSessionToDb(timeLeft === 0);
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 2500);
+    } catch (err) {
+      console.error('Failed to save focus session:', err);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDeleteSession = async (id: string) => {
+    sound.playClick();
+    try {
+      const res = await fetch(`/api/focus?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      }).then(r => r.json());
+      if (res.success) {
+        setSavedSessions(prev => prev.filter(s => s.id !== id));
+      }
+    } catch (err) {
+      console.error('Failed to delete focus session:', err);
+    }
+  };
 
   const handleToggleAmbient = (type: 'rain' | 'whitenoise' | 'drone') => {
     if (ambientTrack === type) {
@@ -204,6 +290,26 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
             >
               <RotateCcw className="w-4 h-4 stroke-[2.5]" />
             </button>
+
+            <button
+              type="button"
+              onClick={handleSaveSession}
+              disabled={isSaving}
+              className="btn-compact px-5 xs:px-6 py-3 xs:py-3.5 text-[11px] xs:text-xs uppercase tracking-widest font-black border-2 border-black dark:border-white shadow-[4px_4px_0px_#000] dark:shadow-[4px_4px_0px_#fff] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              title="Save Focus Session to SQL Database"
+            >
+              {saveSuccess ? (
+                <>
+                  <Check className="w-4 h-4 stroke-[3] shrink-0" />
+                  <span>SAVED TO DB</span>
+                </>
+              ) : (
+                <>
+                  <Save className="w-4 h-4 stroke-[2.5] shrink-0" />
+                  <span>{isSaving ? 'SAVING...' : 'SAVE'}</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
 
@@ -318,6 +424,70 @@ export default function FocusTimerView({ tasks, onCompleteTask }: FocusTimerView
             </select>
           </div>
         </div>
+      </div>
+
+      {/* Saved Focus Sessions Log (SQL Database) */}
+      <div className="border-[3px] border-black dark:border-white shadow-[5px_5px_0px_#000] dark:shadow-[5px_5px_0px_#fff] bg-white/86 dark:bg-[#161816]/86 backdrop-blur-[2px] p-4 xs:p-6 space-y-4 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-black dark:border-white">
+          <div className="flex items-center gap-2">
+            <span className="bg-[#ccff00] text-black px-2 py-0.5 border-2 border-black shadow-[1.5px_1.5px_0px_#000] text-xs font-black uppercase tracking-widest inline-flex items-center gap-1.5">
+              <Database className="w-3.5 h-3.5 stroke-[2.5]" />
+              SQL FOCUS LOG
+            </span>
+            <h3 className="text-sm xs:text-base font-black uppercase tracking-tight text-[#141514] dark:text-[#f4f3ef] font-display-heavy">
+              Saved Expedition Sessions ({savedSessions.length})
+            </h3>
+          </div>
+        </div>
+
+        {savedSessions.length === 0 ? (
+          <div className="py-6 text-center text-xs font-black text-[#666] dark:text-[#aaa] uppercase border-2 border-dashed border-black/30 dark:border-white/30">
+            NO SAVED FOCUS SESSIONS YET — CLICK &quot;SAVE&quot; ABOVE TO STORE IN SQL DATABASE
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            {savedSessions.slice(0, 10).map(session => (
+              <div
+                key={session.id}
+                className="p-3 border-2 border-black dark:border-white shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_#fff] bg-[#fffdf0] dark:bg-[#202220] flex flex-wrap items-center justify-between gap-3"
+              >
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`px-2 py-0.5 border border-black text-[10px] font-black uppercase ${
+                      session.mode === 'focus'
+                        ? 'bg-[#ff4d00] text-white'
+                        : session.mode === 'shortBreak'
+                        ? 'bg-[#00e5ff] text-black'
+                        : 'bg-[#ccff00] text-black'
+                    }`}>
+                      {session.mode === 'focus' ? 'FOCUS' : session.mode === 'shortBreak' ? 'SHORT BREAK' : 'LONG REST'}
+                    </span>
+                    <span className="text-xs font-black text-[#141514] dark:text-[#f4f3ef] tabular-nums">
+                      {formatSeconds(session.elapsedSeconds)} / {formatSeconds(session.durationSeconds)}
+                    </span>
+                    {session.completed && (
+                      <span className="px-1.5 py-0.5 bg-[#ccff00] text-black border border-black text-[9px] font-black uppercase">
+                        COMPLETED
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[11px] font-bold text-[#555] dark:text-[#aaa] truncate">
+                    {session.taskTitle ? `TASK: ${session.taskTitle.toUpperCase()}` : 'GENERAL EXPEDITION BLOCK'} · {new Date(session.createdAt).toLocaleString()}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleDeleteSession(session.id)}
+                  className="btn-compact p-1.5 border-2 border-black shadow-[2px_2px_0px_#000] cursor-pointer shrink-0"
+                  title="Delete saved session"
+                >
+                  <Trash2 className="w-3.5 h-3.5 stroke-[2.5]" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </motion.div>
   );

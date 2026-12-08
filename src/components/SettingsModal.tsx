@@ -31,7 +31,7 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
     engine: string;
     connected: boolean;
     location: string;
-    counts: { tasks: number; reminders: number; habits: number; memories: number; chatMessages: number };
+    counts: { tasks: number; reminders: number; habits: number; memories: number; chatMessages: number; focusSessions?: number };
   } | null>(null);
 
   useEffect(() => {
@@ -387,7 +387,7 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
                   LOCATION: {dbStatus?.location || 'data/trailhead.db'}
                 </p>
                 {dbStatus && (
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-[10px]">
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1 text-[10px]">
                     <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
                       <div className="text-[#666] dark:text-[#aaa]">TASKS</div>
                       <div className="text-sm font-black">{dbStatus.counts.tasks}</div>
@@ -407,6 +407,10 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
                     <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
                       <div className="text-[#666] dark:text-[#aaa]">CHATS</div>
                       <div className="text-sm font-black">{dbStatus.counts.chatMessages}</div>
+                    </div>
+                    <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
+                      <div className="text-[#666] dark:text-[#aaa]">FOCUS</div>
+                      <div className="text-sm font-black">{dbStatus.counts.focusSessions ?? 0}</div>
                     </div>
                   </div>
                 )}

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { Task, Reminder, Memory, Habit, UserProfile, ChatMessage } from '@/types';
+import { Task, Reminder, Memory, Habit, UserProfile, ChatMessage, FocusSession } from '@/types';
 import { supabase, isSupabaseConfigured } from './supabase';
 import {
   getSqliteDb,
@@ -9,6 +9,7 @@ import {
   mapTaskRow,
   mapReminderRow,
   mapHabitRow,
+  mapFocusSessionRow,
   SQLITE_DB_PATH,
 } from './sqlite';
 
@@ -19,6 +20,7 @@ export interface DatabaseSchema {
   habits: Habit[];
   profile: UserProfile;
   chatHistory: ChatMessage[];
+  focusSessions?: FocusSession[];
 }
 
 export interface DatabaseStatus {
@@ -31,6 +33,7 @@ export interface DatabaseStatus {
     habits: number;
     memories: number;
     chatMessages: number;
+    focusSessions: number;
   };
 }
 
@@ -472,12 +475,13 @@ export async function getDatabaseStatus(): Promise<DatabaseStatus> {
   if (isSupabaseConfigured() && supabase) {
     try {
       await ensureSupabaseSeeded();
-      const [tasksRes, remsRes, habitsRes, memsRes, chatRes] = await Promise.all([
+      const [tasksRes, remsRes, habitsRes, memsRes, chatRes, focusRes] = await Promise.all([
         supabase.from('lifeos_tasks').select('id', { count: 'exact', head: true }),
         supabase.from('lifeos_reminders').select('id', { count: 'exact', head: true }),
         supabase.from('lifeos_habits').select('id', { count: 'exact', head: true }),
         supabase.from('lifeos_memories').select('id', { count: 'exact', head: true }),
         supabase.from('lifeos_chat_messages').select('id', { count: 'exact', head: true }),
+        supabase.from('lifeos_focus_sessions').select('id', { count: 'exact', head: true }),
       ]);
 
       if (!tasksRes.error) {
@@ -491,6 +495,7 @@ export async function getDatabaseStatus(): Promise<DatabaseStatus> {
             habits: habitsRes.count ?? 0,
             memories: memsRes.count ?? 0,
             chatMessages: chatRes.count ?? 0,
+            focusSessions: focusRes.count ?? 0,
           },
         };
       }
@@ -511,6 +516,7 @@ export async function getDatabaseStatus(): Promise<DatabaseStatus> {
         habits: Number(db.prepare('SELECT COUNT(*) as cnt FROM habits').get()?.cnt ?? 0),
         memories: Number(db.prepare('SELECT COUNT(*) as cnt FROM memories').get()?.cnt ?? 0),
         chatMessages: Number(db.prepare('SELECT COUNT(*) as cnt FROM chat_messages').get()?.cnt ?? 0),
+        focusSessions: Number(db.prepare('SELECT COUNT(*) as cnt FROM focus_sessions').get()?.cnt ?? 0),
       },
     };
   }
@@ -526,6 +532,7 @@ export async function getDatabaseStatus(): Promise<DatabaseStatus> {
       habits: json.habits.length,
       memories: json.memories.length,
       chatMessages: json.chatHistory.length,
+      focusSessions: json.focusSessions?.length ?? 0,
     },
   };
 }
@@ -1319,4 +1326,120 @@ export async function saveChatMessage(msg: ChatMessage): Promise<void> {
     json.chatHistory = json.chatHistory.slice(-100);
   }
   writeJsonFallback(json);
+}
+
+// ------------------- FOCUS SESSIONS REPOSITORY -------------------
+
+export async function getFocusSessions(): Promise<FocusSession[]> {
+  if (isSupabaseConfigured() && supabase) {
+    await ensureSupabaseSeeded();
+    const { data, error } = await supabase
+      .from('lifeos_focus_sessions')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(50);
+    if (!error && data) {
+      return data.map(row => ({
+        id: String(row.id),
+        mode: String(row.mode || 'focus') as FocusSession['mode'],
+        durationSeconds: Number(row.duration_seconds ?? 1500),
+        elapsedSeconds: Number(row.elapsed_seconds ?? 0),
+        taskId: row.task_id ? String(row.task_id) : undefined,
+        taskTitle: row.task_title ? String(row.task_title) : undefined,
+        ambientTrack: String(row.ambient_track || 'none') as FocusSession['ambientTrack'],
+        completed: Boolean(row.completed),
+        createdAt: String(row.created_at),
+      }));
+    }
+  }
+
+  const db = ensureInitializedSqlite();
+  if (db) {
+    return db
+      .prepare('SELECT * FROM focus_sessions ORDER BY created_at DESC LIMIT 50')
+      .all()
+      .map(mapFocusSessionRow);
+  }
+
+  return readJsonFallback().focusSessions || [];
+}
+
+export async function createFocusSession(
+  sessionData: Omit<FocusSession, 'id' | 'createdAt'> & { id?: string }
+): Promise<FocusSession> {
+  const newSession: FocusSession = {
+    ...sessionData,
+    id: sessionData.id || `focus-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (isSupabaseConfigured() && supabase) {
+    await ensureSupabaseSeeded();
+    const { error } = await supabase.from('lifeos_focus_sessions').insert({
+      id: newSession.id,
+      mode: newSession.mode,
+      duration_seconds: newSession.durationSeconds,
+      elapsed_seconds: newSession.elapsedSeconds,
+      task_id: newSession.taskId || null,
+      task_title: newSession.taskTitle || null,
+      ambient_track: newSession.ambientTrack,
+      completed: newSession.completed,
+      created_at: newSession.createdAt,
+    });
+    if (error) console.error('Supabase error on focus session save:', error);
+  }
+
+  const db = ensureInitializedSqlite();
+  if (db) {
+    db.prepare(`
+      INSERT INTO focus_sessions (
+        id, mode, duration_seconds, elapsed_seconds, task_id, task_title, ambient_track, completed, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      newSession.id,
+      newSession.mode,
+      newSession.durationSeconds,
+      newSession.elapsedSeconds,
+      newSession.taskId || null,
+      newSession.taskTitle || null,
+      newSession.ambientTrack,
+      newSession.completed ? 1 : 0,
+      newSession.createdAt
+    );
+    return newSession;
+  }
+
+  const json = readJsonFallback();
+  if (!json.focusSessions) json.focusSessions = [];
+  json.focusSessions.unshift(newSession);
+  writeJsonFallback(json);
+  return newSession;
+}
+
+export async function deleteFocusSession(id: string): Promise<boolean> {
+  let deleted = false;
+
+  if (isSupabaseConfigured() && supabase) {
+    const { error } = await supabase.from('lifeos_focus_sessions').delete().eq('id', id);
+    if (!error) deleted = true;
+    else console.error('Supabase error on focus session delete:', error);
+  }
+
+  const db = ensureInitializedSqlite();
+  if (db) {
+    const existing = db.prepare('SELECT id FROM focus_sessions WHERE id = ?').get(id);
+    if (existing) {
+      db.prepare('DELETE FROM focus_sessions WHERE id = ?').run(id);
+      return true;
+    }
+    return deleted;
+  }
+
+  const json = readJsonFallback();
+  const list = json.focusSessions || [];
+  const initialLen = list.length;
+  json.focusSessions = list.filter(s => s.id !== id);
+  if (json.focusSessions.length === initialLen) return deleted;
+  writeJsonFallback(json);
+  return true;
 }

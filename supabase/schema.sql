@@ -79,11 +79,25 @@ CREATE TABLE IF NOT EXISTS lifeos_chat_messages (
   receipt JSONB
 );
 
+-- 7. Focus Sessions Table
+CREATE TABLE IF NOT EXISTS lifeos_focus_sessions (
+  id TEXT PRIMARY KEY,
+  mode TEXT NOT NULL DEFAULT 'focus' CHECK (mode IN ('focus', 'shortBreak', 'longBreak')),
+  duration_seconds INTEGER NOT NULL DEFAULT 1500,
+  elapsed_seconds INTEGER NOT NULL DEFAULT 0,
+  task_id TEXT,
+  task_title TEXT,
+  ambient_track TEXT NOT NULL DEFAULT 'none',
+  completed BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON lifeos_tasks(status);
 CREATE INDEX IF NOT EXISTS idx_tasks_due_date ON lifeos_tasks(due_date);
 CREATE INDEX IF NOT EXISTS idx_reminders_datetime ON lifeos_reminders(date_time);
 CREATE INDEX IF NOT EXISTS idx_chat_timestamp ON lifeos_chat_messages(timestamp);
+CREATE INDEX IF NOT EXISTS idx_focus_created_at ON lifeos_focus_sessions(created_at);
 
 -- Open row-level access for personal app workspace (customize with auth.uid() if multi-user)
 ALTER TABLE lifeos_tasks ENABLE ROW LEVEL SECURITY;
@@ -92,6 +106,7 @@ ALTER TABLE lifeos_memories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE lifeos_habits ENABLE ROW LEVEL SECURITY;
 ALTER TABLE lifeos_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE lifeos_chat_messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE lifeos_focus_sessions ENABLE ROW LEVEL SECURITY;
 
 DO $$ BEGIN
   CREATE POLICY "Allow all tasks access" ON lifeos_tasks FOR ALL USING (true) WITH CHECK (true);
@@ -110,4 +125,7 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN
   CREATE POLICY "Allow all chat access" ON lifeos_chat_messages FOR ALL USING (true) WITH CHECK (true);
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN
+  CREATE POLICY "Allow all focus sessions access" ON lifeos_focus_sessions FOR ALL USING (true) WITH CHECK (true);
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;

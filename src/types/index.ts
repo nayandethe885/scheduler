@@ -68,6 +68,18 @@ export interface Habit {
   color: string;
 }
 
+export interface FocusSession {
+  id: string;
+  mode: 'focus' | 'shortBreak' | 'longBreak';
+  durationSeconds: number;
+  elapsedSeconds: number;
+  taskId?: string;
+  taskTitle?: string;
+  ambientTrack: 'none' | 'rain' | 'whitenoise' | 'drone';
+  completed: boolean;
+  createdAt: string;
+}
+
 export interface AuthUser {
   id: string;
   email: string;

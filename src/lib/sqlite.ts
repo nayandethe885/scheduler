@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
-import { Task, Reminder, Memory, Habit, UserProfile, ChatMessage } from '@/types';
+import { Task, Reminder, Memory, Habit, UserProfile, ChatMessage, FocusSession } from '@/types';
 
 const isServerless = Boolean(
   process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.NETLIFY
@@ -44,7 +44,22 @@ function loadSqliteModule(): { DatabaseSync: new (path: string) => SqliteDatabas
 
 export function getSqliteDb(): SqliteDatabase | null {
   if (sqliteUnavailable) return null;
-  if (dbInstance) return dbInstance;
+  if (dbInstance) {
+    dbInstance.exec(`
+      CREATE TABLE IF NOT EXISTS focus_sessions (
+        id TEXT PRIMARY KEY,
+        mode TEXT NOT NULL DEFAULT 'focus',
+        duration_seconds INTEGER NOT NULL DEFAULT 1500,
+        elapsed_seconds INTEGER NOT NULL DEFAULT 0,
+        task_id TEXT,
+        task_title TEXT,
+        ambient_track TEXT NOT NULL DEFAULT 'none',
+        completed INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL
+      );
+    `);
+    return dbInstance;
+  }
 
   const sqlite = loadSqliteModule();
   if (!sqlite?.DatabaseSync) {
@@ -133,9 +148,22 @@ export function getSqliteDb(): SqliteDatabase | null {
         receipt TEXT
       );
 
+      CREATE TABLE IF NOT EXISTS focus_sessions (
+        id TEXT PRIMARY KEY,
+        mode TEXT NOT NULL DEFAULT 'focus',
+        duration_seconds INTEGER NOT NULL DEFAULT 1500,
+        elapsed_seconds INTEGER NOT NULL DEFAULT 0,
+        task_id TEXT,
+        task_title TEXT,
+        ambient_track TEXT NOT NULL DEFAULT 'none',
+        completed INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL
+      );
+
       CREATE INDEX IF NOT EXISTS idx_sqlite_tasks_status ON tasks(status);
       CREATE INDEX IF NOT EXISTS idx_sqlite_tasks_due ON tasks(due_date);
       CREATE INDEX IF NOT EXISTS idx_sqlite_reminders_dt ON reminders(date_time);
+      CREATE INDEX IF NOT EXISTS idx_sqlite_focus_created ON focus_sessions(created_at);
     `);
 
     dbInstance = db;
@@ -326,5 +354,19 @@ export function mapHabitRow(row: Record<string, unknown>): Habit {
     completedDates: typeof row.completed_dates === 'string' ? JSON.parse(row.completed_dates) : (row.completed_dates as string[]) || [],
     streak: Number(row.streak ?? 0),
     color: String(row.color || '#6366f1'),
+  };
+}
+
+export function mapFocusSessionRow(row: Record<string, unknown>): FocusSession {
+  return {
+    id: String(row.id),
+    mode: String(row.mode || 'focus') as FocusSession['mode'],
+    durationSeconds: Number(row.duration_seconds ?? 1500),
+    elapsedSeconds: Number(row.elapsed_seconds ?? 0),
+    taskId: row.task_id ? String(row.task_id) : undefined,
+    taskTitle: row.task_title ? String(row.task_title) : undefined,
+    ambientTrack: String(row.ambient_track || 'none') as FocusSession['ambientTrack'],
+    completed: Boolean(Number(row.completed)),
+    createdAt: String(row.created_at),
   };
 }
