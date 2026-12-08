@@ -27,6 +27,12 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
   const [theme, setTheme] = useState<'dark' | 'light'>(profile.theme || currentTheme || 'dark');
   const [isSaving, setIsSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [dbStatus, setDbStatus] = useState<{
+    engine: string;
+    connected: boolean;
+    location: string;
+    counts: { tasks: number; reminders: number; habits: number; memories: number; chatMessages: number };
+  } | null>(null);
 
   useEffect(() => {
     setName(profile.name || 'Nayan');
@@ -40,6 +46,23 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
     setGeminiApiKey(profile.geminiApiKey || '');
     setTheme(profile.theme || currentTheme || 'dark');
   }, [profile, isOpen, currentTheme]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    fetch('/api/db/status')
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          setDbStatus({
+            engine: data.engine,
+            connected: data.connected,
+            location: data.location,
+            counts: data.counts,
+          });
+        }
+      })
+      .catch(() => {});
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -350,27 +373,54 @@ export default function SettingsModal({ isOpen, onClose, profile, onUpdateProfil
 
           {activeTab === 'database' && (
             <div className="space-y-4 text-xs font-bold">
-              <div className="p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#121312] space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-black uppercase text-[#141514] dark:text-[#f4f3ef]">LOCAL DISK STORAGE</span>
+              <div className="p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#121312] space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-black uppercase text-[#141514] dark:text-[#f4f3ef] flex items-center gap-1.5">
+                    <Database className="w-4 h-4 text-[#ff4d00] stroke-[2.5]" />
+                    PRIMARY DATABASE ENGINE
+                  </span>
                   <span className="text-[10px] border-2 border-black bg-[#ccff00] text-black px-2 py-0.5 font-black uppercase shadow-[1px_1px_0px_#000]">
-                    ACTIVE (DATA/LIFEOS_DB.JSON)
+                    {dbStatus ? `CONNECTED: ${dbStatus.engine}` : 'CHECKING CONNECTION...'}
                   </span>
                 </div>
-                <p className="text-[#666] dark:text-[#aaa] text-xs uppercase">
-                  All terrain tasks, subtasks, alerts, and field logs persist locally to disk.
+                <p className="text-[#666] dark:text-[#aaa] text-xs uppercase break-all">
+                  LOCATION: {dbStatus?.location || 'data/trailhead.db'}
                 </p>
+                {dbStatus && (
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-[10px]">
+                    <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
+                      <div className="text-[#666] dark:text-[#aaa]">TASKS</div>
+                      <div className="text-sm font-black">{dbStatus.counts.tasks}</div>
+                    </div>
+                    <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
+                      <div className="text-[#666] dark:text-[#aaa]">REMINDERS</div>
+                      <div className="text-sm font-black">{dbStatus.counts.reminders}</div>
+                    </div>
+                    <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
+                      <div className="text-[#666] dark:text-[#aaa]">HABITS</div>
+                      <div className="text-sm font-black">{dbStatus.counts.habits}</div>
+                    </div>
+                    <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
+                      <div className="text-[#666] dark:text-[#aaa]">MEMORIES</div>
+                      <div className="text-sm font-black">{dbStatus.counts.memories}</div>
+                    </div>
+                    <div className="p-2 border border-black dark:border-white bg-[#f7f4eb] dark:bg-[#1c1e1c]">
+                      <div className="text-[#666] dark:text-[#aaa]">CHATS</div>
+                      <div className="text-sm font-black">{dbStatus.counts.chatMessages}</div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="p-4 border-2 border-black dark:border-white shadow-[3px_3px_0px_#000] dark:shadow-[3px_3px_0px_#fff] bg-white dark:bg-[#121312] space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-black uppercase text-[#141514] dark:text-[#f4f3ef]">SUPABASE CLOUD SYNC</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-black uppercase text-[#141514] dark:text-[#f4f3ef]">SUPABASE POSTGRESQL CLOUD</span>
                   <span className="text-[10px] border-2 border-black bg-[#ffe600] text-black px-2 py-0.5 font-black uppercase shadow-[1px_1px_0px_#000]">
-                    VIA .ENV.LOCAL
+                    {dbStatus?.engine === 'Supabase PostgreSQL' ? 'ACTIVE CLOUD SYNC' : 'OPTIONAL (.ENV.LOCAL)'}
                   </span>
                 </div>
-                <p className="text-[#666] dark:text-[#aaa] text-xs uppercase">
-                  Add SUPABASE_URL and SUPABASE_ANON_KEY to enable remote database synchronization.
+                <p className="text-[#666] dark:text-[#aaa] text-xs uppercase leading-relaxed">
+                  Add NEXT_PUBLIC_SUPABASE_URL &amp; NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local and run supabase/schema.sql to switch seamlessly to cloud PostgreSQL.
                 </p>
               </div>
             </div>
