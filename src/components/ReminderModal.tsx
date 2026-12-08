@@ -1,15 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Bell, AlertCircle, Compass, Smartphone, Calendar, CheckCircle2 } from 'lucide-react';
+import { X, Bell, AlertCircle, Smartphone } from 'lucide-react';
 import { Reminder, Priority } from '@/types';
-import { 
-  getNotificationPermission, 
-  requestNotificationPermission, 
-  createGoogleCalendarUrl, 
-  downloadIcsFile 
-} from '@/lib/phoneReminders';
-import { sound } from '@/lib/sound';
 
 interface ReminderModalProps {
   isOpen: boolean;

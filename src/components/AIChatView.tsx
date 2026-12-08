@@ -2,15 +2,12 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Bot, 
   Send, 
-  Sparkles, 
   Mic, 
   Volume2, 
   VolumeX, 
   AlertTriangle, 
   CheckCircle2, 
-  User,
   Compass
 } from 'lucide-react';
 import { ChatMessage } from '@/types';
@@ -40,7 +37,6 @@ export default function AIChatView({
 }: AIChatViewProps) {
   const [inputText, setInputText] = useState('');
   const [isListening, setIsListening] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
   const [ttsEnabled, setTtsEnabled] = useState(false);
   const chatBottomRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
@@ -57,8 +53,6 @@ export default function AIChatView({
       const utterance = new SpeechSynthesisUtterance(lastMsg.text.replace(/[*_#`]/g, ''));
       utterance.rate = 1.0;
       utterance.pitch = 1.0;
-      utterance.onend = () => setIsSpeaking(false);
-      setIsSpeaking(true);
       window.speechSynthesis.speak(utterance);
     }
   }, [messages, ttsEnabled]);

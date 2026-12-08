@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Smartphone, 
   Bell, 
@@ -10,8 +10,6 @@ import {
   X, 
   Share2, 
   Calendar, 
-  Volume2, 
-  Vibrate, 
   Sparkles,
   Send
 } from 'lucide-react';

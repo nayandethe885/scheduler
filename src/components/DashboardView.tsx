@@ -14,15 +14,13 @@ import {
   Clock, 
   ArrowUpRight, 
   Plus, 
-  Bell, 
   Compass, 
   Send,
-  Calendar as CalendarIcon,
   Sparkles,
   Smartphone,
 } from 'lucide-react';
 import { Task, Reminder, UserProfile } from '@/types';
-import { formatDate, formatTime, getGreeting } from '@/lib/utils';
+import { formatDate, formatTime } from '@/lib/utils';
 import { sound } from '@/lib/sound';
 import TerrainCanvas from '@/components/TerrainCanvas';
 import CompassHUD from '@/components/CompassHUD';
@@ -76,9 +74,7 @@ const rowVariants: Variants = {
 export default function DashboardView({
   tasks,
   reminders,
-  profile,
   onToggleTaskComplete,
-  onDeleteTask,
   onOpenNewTask,
   onOpenNewReminder,
   onSelectTab,
@@ -88,7 +84,6 @@ export default function DashboardView({
 }: DashboardViewProps) {
   const [quickPrompt, setQuickPrompt] = useState('');
   const [currentTime, setCurrentTime] = useState('');
-  const [currentDateStr, setCurrentDateStr] = useState('');
   const [todayStr, setTodayStr] = useState('');
   const [filterTodayOnly, setFilterTodayOnly] = useState(true);
   const [isPhoneSetupOpen, setIsPhoneSetupOpen] = useState(false);
@@ -103,14 +98,6 @@ export default function DashboardView({
           minute: '2-digit',
           second: '2-digit',
           hour12: false,
-        })
-      );
-      setCurrentDateStr(
-        now.toLocaleDateString('en-US', {
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
         })
       );
     };
@@ -205,11 +192,6 @@ export default function DashboardView({
   const pendingTasks = tasks.filter(t => t.status !== 'completed');
   const completedTasks = tasks.filter(t => t.status === 'completed');
   const highPriorityTasks = pendingTasks.filter(t => t.priority === 'high');
-
-  const importantDeadlines = pendingTasks
-    .filter(t => t.dueDate)
-    .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''))
-    .slice(0, 4);
 
   const activeReminders = reminders.filter(r => !r.isCompleted).slice(0, 5);
 

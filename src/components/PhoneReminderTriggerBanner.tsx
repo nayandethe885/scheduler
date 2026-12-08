@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bell, Clock, Check, RefreshCw, X, Smartphone, Calendar } from 'lucide-react';
+import { Bell, Check, RefreshCw, X, Smartphone, Calendar } from 'lucide-react';
 import { Reminder } from '@/types';
-import { createGoogleCalendarUrl, downloadIcsFile } from '@/lib/phoneReminders';
+import { createGoogleCalendarUrl } from '@/lib/phoneReminders';
 import { sound } from '@/lib/sound';
 
 interface PhoneReminderTriggerBannerProps {
@@ -19,11 +19,6 @@ export default function PhoneReminderTriggerBanner({
   onSnooze,
 }: PhoneReminderTriggerBannerProps) {
   if (!activeAlert) return null;
-
-  const handleAppleCalendar = () => {
-    sound.playClick();
-    downloadIcsFile(activeAlert.title, activeAlert.dateTime);
-  };
 
   const handleGoogleCalendar = () => {
     sound.playClick();

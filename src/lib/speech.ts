@@ -36,12 +36,17 @@ export function cancelMascotSpeech(): void {
     clearTimeout(simulatedTimeout);
     simulatedTimeout = null;
   }
+  if (activeUtterance) {
+    activeUtterance.onstart = null;
+    activeUtterance.onend = null;
+    activeUtterance.onerror = null;
+    activeUtterance = null;
+  }
   try {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
   } catch {}
-  activeUtterance = null;
 }
 
 export function speakMascot(

@@ -34,7 +34,6 @@ interface NavbarProps {
 }
 
 export default function Navbar({
-  profile,
   activeTab = 'dashboard',
   isSidebarOpen = true,
   isMobileSidebarOpen = false,
@@ -46,7 +45,6 @@ export default function Navbar({
   onToggleSidebarMobile,
   onOpenQuickAI,
   onSelectTab,
-  completionRate,
 }: NavbarProps) {
   const [time, setTime] = useState<string>('');
   const [isDesktop, setIsDesktop] = useState<boolean>(false);

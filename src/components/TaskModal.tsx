@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Plus, Trash2, Tag, Compass, Sparkles } from 'lucide-react';
+import { X, Trash2, Compass } from 'lucide-react';
 import { Task, Priority, Category, Recurrence, Subtask } from '@/types';
 
 interface TaskModalProps {

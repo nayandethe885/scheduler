@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, User, Sliders, Database, Key, Sparkles, Check, Moon, Sun, Save, Compass, Type } from 'lucide-react';
+import { X, Database, Key, Check, Moon, Sun, Save, Compass, Type } from 'lucide-react';
 import { UserProfile } from '@/types';
 import { useTheme, FontStyle } from '@/context/ThemeContext';
 

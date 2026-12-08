@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Download, 
   Smartphone, 
@@ -16,7 +16,6 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
-import { sound } from '@/lib/sound';
 import { speakMascot } from '@/lib/speech';
 
 interface InstallAppModalProps {

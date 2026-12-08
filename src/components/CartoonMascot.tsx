@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX, Sparkles, MessageSquare, X, RefreshCw, Compass } from 'lucide-react';
+import { Volume2, VolumeX, Sparkles, X, RefreshCw } from 'lucide-react';
 import { speakMascot, cancelMascotSpeech, isMascotAudioMuted } from '@/lib/speech';
 import { sound } from '@/lib/sound';
 
@@ -40,7 +40,6 @@ export default function CartoonMascot({
   const [isBlinking, setIsBlinking] = useState<boolean>(false);
   const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [mouthFrame, setMouthFrame] = useState<number>(0);
-  const [isPortalMinimized, setIsPortalMinimized] = useState<boolean>(false);
   const mascotRef = useRef<HTMLDivElement>(null);
 
   // Sync mute state
@@ -316,9 +315,7 @@ export default function CartoonMascot({
         whileHover={{ scale: 1.06, rotate: 2 }}
         whileTap={{ scale: 0.94, rotate: -3 }}
         transition={{ type: "spring", stiffness: 400, damping: 20 }}
-        className={`cursor-pointer group relative ${
-          mode === 'portal' && isPortalMinimized ? 'scale-75' : ''
-        }`}
+        className="cursor-pointer group relative"
         title="I'm Pipo! Click me to speak!"
       >
         <svg

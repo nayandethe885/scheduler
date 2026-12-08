@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  CheckSquare, 
   Search, 
   Plus, 
   Check, 
@@ -13,15 +12,11 @@ import {
   Clock, 
   Calendar as CalendarIcon, 
   Repeat, 
-  List, 
-  Kanban, 
-  CalendarDays,
-  Tag,
   ChevronDown,
   ChevronUp,
   Compass,
 } from 'lucide-react';
-import { Task, Priority, Category, Subtask } from '@/types';
+import { Task, Priority, Category } from '@/types';
 import { formatDate } from '@/lib/utils';
 import { sound } from '@/lib/sound';
 
